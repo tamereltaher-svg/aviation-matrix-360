@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b2c" />
+  <meta name="description" content="FRANCOCLASS — منصة متخصصة في تعليم وتقييم اللغة الفرنسية للمدارس المصرية، بإشراف أكاديمي وتطوير تقني من MADAR Hub 360." />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>FRANCOCLASS | French Education for Schools — MADAR Hub 360</title>
+  <style>
+    :root { --navy:#071b2c; --navy2:#102b41; --blue:#26516a; --gold:#d8bd84; --gold2:#f0ddae; --ink:#102c41; --muted:#667887; --line:#d9e2e9; --cream:#fbfaf7; --white:#fff; --ease:cubic-bezier(.22,.68,0,1.02) }
+    *, *::before,*::after {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;min-width:0;overflow-x:hidden;background:#f5f6f6;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    button,input,select,textarea{font:inherit}
+    a{color:inherit}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bc9a5b;outline-offset:3px}
+    .shell{width:min(100% - 48px, 1536px);margin-inline:auto}
+    .global-head{height:86px;color:#fff;background:var(--navy);border-bottom:1px solid #ffffff21;position:relative;z-index:10}
+    .head-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:0 0 auto}
+    .orb-logo{position:relative;width:44px;height:44px;flex:0 0 auto}
+    .orb-logo i{position:absolute;inset:4px 11px;border:1.7px solid var(--gold);border-radius:50%;transform:rotate(56deg)}
+    .orb-logo i:nth-child(2){transform:rotate(-56deg)} .orb-logo i:nth-child(3){transform:rotate(0deg);inset:2px 5px}
+    .brand-words{line-height:1;text-align:left;direction:ltr;display:grid;gap:4px}
+    .brand-words b{font-size:19px;font-weight:730;letter-spacing:.19em} .brand-words small{font-size:10px;letter-spacing:.29em;color:var(--gold);font-weight:700}
+    .brand-div{height:32px;width:1px;background:#ffffff3b;margin-inline:10px}
+    .product-small{display:flex;flex-direction:column;gap:2px;white-space:nowrap;direction:ltr;text-align:left}
+    .product-small b{font-size:17px;letter-spacing:.05em;font-weight:820}.product-small small{font-size:9px;color:#a6b8c6;letter-spacing:.15em;text-transform:uppercase}
+    .top-nav{display:flex;align-items:center;gap:4px;background:#ffffff0d;border:1px solid #ffffff12;padding:5px;border-radius:13px;margin-inline:auto}
+    .nav-tab{border:none;background:transparent;color:#c9d5df;padding:10px 15px;border-radius:9px;font-size:12px;white-space:nowrap;font-weight:650;transition:all .2s}
+    .nav-tab[aria-selected="true"]{background:#ffffff1c;color:#fff;box-shadow:0 1px 0 #ffffff11 inset}
+    .nav-tab:hover{color:white;background:#ffffff13}
+    .nav-cta{display:flex;align-items:center;gap:7px;border:1px solid #d5bb84;color:var(--navy);background:var(--gold);text-decoration:none;font-weight:800;font-size:12px;padding:13px 16px;border-radius:9px;white-space:nowrap;transition:filter .2s}
+    .nav-cta:hover{filter:brightness(1.08)} .arrow{display:inline-block;transform:rotate(180deg);font-size:17px}
+    .main-frame{background:#fff;min-height:calc(100svh - 86px - 53px);position:relative;overflow:hidden}
+    .panel[hidden]{display:none!important}.panel{animation:fadeUp .45s var(--ease) both}
+    @keyframes fadeUp{from{opacity:.15;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .hero{min-height:calc(100svh - 86px - 53px);display:grid;grid-template-columns:53% 47%;direction:rtl}
+    .hero-copy{background:var(--cream);position:relative;padding:clamp(32px,5.4vw,88px) clamp(32px,6vw,102px) 42px clamp(26px,3.5vw,60px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .hero-copy:before{content:"";position:absolute;width:350px;height:350px;border-radius:50%;border:1px solid #d8c6a321;right:-180px;top:-115px;pointer-events:none}
+    .overline{display:flex;align-items:center;gap:11px;color:#846f42;font-size:11px;letter-spacing:.09em;font-weight:850;line-height:1.7}
+    .overline::before{content:"";width:28px;height:1px;background:#bda269}
+    h1{font-weight:830;letter-spacing:-.04em;font-size:clamp(36px,4.55vw,75px);line-height:1.28;margin:28px 0 17px;max-width:790px}
+    h1 .highlight{display:block;color:#a98a4c} h1 em{font-style:normal;color:#133d58}
+    .hero-desc{font-size:clamp(14px,1.2vw,18px);line-height:2;color:#516a7b;max-width:610px;margin:0 0 28px}
+    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+    .primary-btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:15px 21px;display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-size:13px;font-weight:800;transition:transform .2s,background .2s;min-height:50px}
+    .primary-btn:hover{background:#153f5e;transform:translateY(-1px)}
+    .secondary-btn{border:1px solid #b6c5cf;background:transparent;color:var(--ink);border-radius:10px;padding:15px 19px;display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:13px;font-weight:800;min-height:50px}
+    .secondary-btn:hover{border-color:var(--gold);background:#f5ede0}
+    .footnote{font-size:11px;color:#87919b;line-height:1.8;margin-top:27px;max-width:570px}
+    .hero-visual{background:radial-gradient(circle at 73% 28%,#305475 0%,transparent 30%),linear-gradient(145deg,#17334c,#061728 69%);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;min-width:0;overflow:hidden}
+    .hero-visual:before{content:"";position:absolute;inset:-20%;opacity:.5;background:repeating-radial-gradient(circle at 60% 53%,transparent 0px,transparent 56px,#d6ba8142 57px,transparent 58px);mask-image:linear-gradient(110deg,transparent,#000 55%);z-index:-1}
+    .hero-visual:after{content:"";position:absolute;width:430px;height:430px;background:radial-gradient(circle,#b9a97727,transparent 70%);left:-170px;bottom:-190px}
+    .visual-inner{max-width:650px;width:min(88%,650px);position:relative;transform:perspective(1200px) rotateY(4deg)}
+    .float-top{display:flex;justify-content:space-between;align-items:center;color:#b8c9d5;font-size:10px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:23px;direction:ltr}
+    .float-top span:last-child{color:var(--gold)}
+    .demo-window{background:#f8fafb;overflow:hidden;border-radius:18px;border:1px solid #ffffff4d;box-shadow:0 44px 120px #0008,0 0 0 6px #ffffff08;direction:ltr;transform:rotate(-1deg)}
+    .demo-bar{height:48px;background:#0d263d;display:flex;align-items:center;justify-content:space-between;padding:0 19px;color:#cad7e0}
+    .demo-brand{font-size:12px;font-weight:900;letter-spacing:.11em}.demo-dots{display:flex;gap:6px}
+    .demo-dots i{width:7px;height:7px;border-radius:50%;background:#617e91}
+    .demo-main{padding:25px 25px 22px;background:#f5f7f7}
+    .demo-kicker{font-size:10px;color:#7892a4;letter-spacing:.16em;font-weight:800}
+    .demo-heading{font-size:25px;color:#17354c;margin:9px 0 19px;font-weight:840;letter-spacing:-.03em}
+    .demo-chips{display:flex;gap:8px;flex-wrap:wrap}
+    .demo-chip{background:#fff;color:#5f7381;border:1px solid #dce5e9;border-radius:7px;font-size:9px;padding:8px 12px}
+    .demo-chip.active{background:#e9f1ed;color:#24624f;border-color:#d8e5db;font-weight:700}
+    .demo-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+    .demo-card{background:#fff;border:1px solid #e5ecf0;border-radius:11px;padding:15px}
+    .demo-card .head{font-size:10px;color:#6e8190;letter-spacing:.03em}.demo-card .big{font-size:26px;color:#17354c;font-weight:830;margin:7px 0}.demo-card .sub{font-size:9px;color:#8ba0ad}
+    .progress-track{height:5px;background:#e5eff3;border-radius:10px;margin-top:13px;overflow:hidden}.progress-fill{height:100%;width:72%;background:linear-gradient(90deg,#d4b46e,#e8cc95);border-radius:10px}
+    .mini-table{background:#fff;border:1px solid #e5ecf0;border-radius:11px;padding:16px;margin-top:11px}.mini-label{color:#38566d;font-size:11px;font-weight:830;margin-bottom:12px}
+    .mini-line{display:flex;align-items:center;gap:10px;margin-top:10px}.mini-dot{width:8px;height:8px;border-radius:50%;background:#c8ac78}.mini-dot.alt{background:#7fa4b8}.mini-stick{height:7px;border-radius:10px;background:#e5edf2;flex:1}.mini-stick.short{flex:.68}.mini-score{font-size:10px;font-weight:850;color:#365970}
+    .floating-note{position:absolute;bottom:-35px;right:-20px;background:#fff;color:#183e59;border-radius:10px;box-shadow:0 19px 44px #0004;padding:13px 18px;border-left:4px solid var(--gold);display:grid;gap:4px;direction:ltr;transform:rotate(2deg)}
+    .floating-note strong{font-size:11px}.floating-note span{font-size:10px;color:#7890a1}
+    .demo-caption{color:#a1b6c4;font-size:10px;letter-spacing:.04em;text-align:center;margin-top:54px}
+    .section{min-height:calc(100svh - 86px - 53px);padding:clamp(26px,4vw,58px) 0;display:flex;align-items:center;background:var(--cream)}
+    .section-content{width:100%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:29px}
+    .section h2{font-size:clamp(27px,3.3vw,47px);line-height:1.35;letter-spacing:-.025em;max-width:870px;margin:11px 0 0;font-weight:860}
+    .section-lead{font-size:14px;line-height:1.95;color:#657b8b;max-width:380px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.feature-card{padding:25px;border-radius:15px;border:1px solid #e0e6e9;background:#fff;min-height:205px;display:flex;flex-direction:column;gap:12px;transition:transform .25s}
+    .feature-card:hover{transform:translateY(-3px)}.icon-box{width:45px;height:45px;display:grid;place-items:center;border-radius:11px;background:#f0e9d9;color:#876a31;font-size:22px}
+    .feature-card h3{font-size:20px;margin:3px 0 0}.feature-card p{font-size:13px;line-height:1.9;color:#657887;margin:0;max-width:340px}
+    .feature-tag{font-size:10px;color:#977e4f;font-weight:850;letter-spacing:.08em;margin-top:auto}
+    .below-band{margin-top:20px;background:#0f2e43;color:#fff;border-radius:14px;padding:22px 27px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .below-band strong{font-size:16px}.below-band span{display:block;font-size:12px;color:#b6c8d3;margin-top:6px;line-height:1.8}
+    .band-btn{flex:0 0 auto;color:#0b283d;background:var(--gold);border:0;border-radius:9px;font-size:12px;font-weight:800;padding:13px 19px}
+    .workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:steps}
+    .step{background:#fff;border:1px solid #e0e6e9;border-radius:14px;padding:24px;min-height:188px;position:relative;overflow:hidden}
+    .step:before{counter-increment:steps;content:"0" counter(steps);display:block;font-size:36px;font-weight:730;line-height:1;color:#c5ae7a;letter-spacing:-.07em;margin-bottom:26px;direction:ltr;text-align:right}
+    .step h3{margin:0 0 8px;font-size:17px}.step p{font-size:12px;color:#677f91;line-height:1.85;margin:0}
+    .workflow-callout{margin-top:20px;border:1px solid #d7e1e7;background:#f0f3f5;border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .workflow-callout p{margin:0;font-size:13px;color:#526c80;line-height:1.8}
+    .workflow-callout strong{color:#153c56}
+    .person-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .person-card{background:#fff;border:1px solid #e0e6e9;border-radius:14px;padding:28px;min-height:235px;display:flex;flex-direction:column;gap:15px}
+    .person-card .role{color:#b19559;font-size:11px;font-weight:850;letter-spacing:.08em}.person-card h3{font-size:24px;margin:0}.person-card p{font-size:13px;line-height:1.9;color:#667f90;margin:0}
+    .person-card a{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;color:#1f536f;font-weight:850;margin-top:auto}
+    .last-section{background:linear-gradient(140deg,#0b2539,#061523);color:white;position:relative}
+    .last-section:before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(circle at 85% 20%,#bb9e654d 0,transparent 30%),repeating-radial-gradient(circle at 10% 90%,transparent 0 55px,#cbb27f1f 56px,transparent 57px);pointer-events:none}
+    .last-section .section-content{position:relative}.last-section h2{max-width:820px}.last-section .section-lead{color:#b4c5d1}
+    .contact-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+    .contact-summary{border:1px solid #ffffff30;padding:32px;border-radius:16px;background:#ffffff09}
+    .contact-summary h3{font-size:22px;margin:0 0 18px}.contact-summary ul{margin:0;padding:0 22px 0 0;color:#c0d2de;font-size:13px;line-height:2.5}
+    .contact-copy{background:#f8f9fa;color:#0f2d43;border-radius:16px;padding:30px;display:grid;gap:12px}
+    .contact-copy label{font-size:12px;color:#52687a;font-weight:800}.contact-copy input,.contact-copy select{width:100%;min-width:0;border:1px solid #cfdbe3;border-radius:9px;background:#fff;padding:11px 13px;color:#163447;font-size:14px;outline-color:#a18a5a}
+    .contact-copy p{color:#6a7e8d;font-size:11px;line-height:1.8;margin:3px 0 0}
+    .copy-status{font-size:12px;color:#1b6749;min-height:15px}
+    .site-foot{height:53px;background:#061827;color:#8299a8;border-top:1px solid #ffffff15;font-size:11px}
+    .foot-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}.foot-left{display:flex;align-items:center;gap:10px}.tiny-gold{color:var(--gold);font-weight:850}
+    .status-dot{width:7px;height:7px;border-radius:100%;background:#be9c5f;display:inline-block;margin-left:4px}
+    @media(min-width:1100px) and (min-height:700px){html,body{height:100%;overflow:hidden}.main-frame{height:calc(100svh - 139px)}.panel,.section,.hero{height:100%}.section{min-height:0;overflow-y:auto}.hero{min-height:0;overflow-y:auto}.feature-card{min-height:0}.person-card{min-height:0}}
+    @media(max-width:1110px){.top-nav{gap:0}.nav-tab{padding:10px 9px}.product-small{display:none}.brand-div{display:none}.hero{grid-template-columns:56% 44%}.hero-copy{padding:36px}.demo-window{transform:none}.floating-note{right:5px}.section{min-height:calc(100svh - 139px)}}
+    @media(max-width:800px){.global-head{height:auto;min-height:78px}.head-inner{flex-wrap:wrap;padding-block:12px;gap:14px}.brand-words b{font-size:17px}.top-nav{order:3;flex:1 1 100%;justify-content:center;overflow-x:auto;scrollbar-width:none}.top-nav::-webkit-scrollbar{display:none}.nav-tab{flex:1;padding:9px 7px}.nav-cta{font-size:11px;padding:11px 12px}.main-frame,.hero,.section{min-height:0;height:auto}.hero{grid-template-columns:1fr}.hero-copy{padding:50px 34px 42px}.hero-visual{min-height:450px;padding:38px 0 65px}.visual-inner{width:min(83%,460px)}.section{padding:53px 0}.section-head{display:block}.section-lead{margin-top:15px}.feature-grid,.person-grid{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr}}
+    @media(max-width:550px){.shell{width:min(100% - 28px,1536px)}.head-inner{gap:10px}.brand{gap:8px}.orb-logo{width:34px;height:34px}.brand-words b{font-size:14px}.brand-words small{font-size:8px}.nav-cta{padding:9px 10px;font-size:10px}.top-nav{width:100%}.nav-tab{font-size:11px;padding:10px 4px}.hero-copy{padding:41px 21px 32px}.hero-desc{font-size:14px}.hero-visual{min-height:385px}.visual-inner{width:85%}.demo-main{padding:18px}.demo-heading{font-size:20px}.demo-row{gap:7px}.demo-card{padding:11px}.demo-card .big{font-size:21px}.demo-caption{margin-top:43px}.floating-note{bottom:-26px;right:-8px;padding:9px 12px}.hero-actions>*{flex:1;justify-content:center}.feature-grid,.person-grid,.workflow{grid-template-columns:1fr}.feature-card,.person-card,.step{min-height:0}.section-head{margin-bottom:22px}.below-band,.workflow-callout{flex-direction:column;align-items:flex-start}.band-btn{width:100%}.contact-copy,.contact-summary{padding:22px}.foot-inner{font-size:9px}.foot-left{gap:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="global-head">
+    <div class="shell head-inner">
+      <a href="#home" class="brand" data-panel="home" aria-label="العودة للرئيسية">
+        <span class="orb-logo" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-words"><b>MADAR</b><small>HUB 360</small></span>
+        <span class="brand-div" aria-hidden="true"></span>
+        <span class="product-small"><b>FRANCOCLASS</b><small>French Education Platform</small></span>
+      </a>
+      <nav class="top-nav" role="tablist" aria-label="أقسام الصفحة">
+        <button type="button" role="tab" id="tab-home" class="nav-tab" data-panel="home" aria-controls="home" aria-selected="true">الرئيسية</button>
+        <button type="button" role="tab" id="tab-schools" class="nav-tab" data-panel="schools" aria-controls="schools" aria-selected="false">للمدارس</button>
+        <button type="button" role="tab" id="tab-path" class="nav-tab" data-panel="path" aria-controls="path" aria-selected="false">كيف نعمل</button>
+        <button type="button" role="tab" id="tab-audience" class="nav-tab" data-panel="audience" aria-controls="audience" aria-selected="false">لمن المنصة؟</button>
+        <button type="button" role="tab" id="tab-contact" class="nav-tab" data-panel="contact" aria-controls="contact" aria-selected="false">التعاون</button>
+      </nav>
+      <a class="nav-cta" href="https://tamereltaher-svg.github.io/aviation-matrix-360/cloud-beta.html" target="_blank" rel="noopener noreferrer" title="فتح النسخة التجريبية الحالية من بوابة الفرنسية">الدخول للمنصة <span class="arrow">↖</span></a>
+    </div>
+  </header>
+  <main class="main-frame" id="page-main">
+    <section class="panel hero" id="home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="hero-copy">
+        <div class="overline">FRANCOCLASS · POWERED BY MADAR HUB 360</div>
+        <h1>الفرنسية في مدرستك.<span class="highlight">تجربة تعليمية</span><em> أكثر وضوحًا وقياسًا.</em></h1>
+        <p class="hero-desc">منصة متخصصة نطورها للمدارس المصرية؛ تربط المحتوى الفرنسي المراجع بالتدريب والامتحانات وتحليل التقدّم، وتجمع المدرسة والمدرس والطالب وولي الأمر في منظومة واحدة.</p>
+        <div class="hero-actions">
+          <button type="button" class="primary-btn" data-panel="schools">اكتشف الحل للمدارس <span aria-hidden="true">←</span></button>
+          <a class="secondary-btn" href="https://tamereltaher-svg.github.io/aviation-matrix-360/cloud-beta.html" target="_blank" rel="noopener noreferrer">دخول النسخة التجريبية <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="footnote">نسخة تعريفية للمشروع قيد التطوير. تصميم المحتوى يستهدف المناهج المصرية، ولا يعني اعتمادًا أو شراكة رسمية مع وزارة التربية والتعليم.</p>
+      </div>
+      <div class="hero-visual" aria-label="تصوّر توضيحي لواجهة متابعة مستوى الطلاب">
+        <div class="visual-inner">
+          <div class="float-top"><span>LEARNING INTELLIGENCE</span><span>THE FRENCH CLASSROOM</span></div>
+          <div class="demo-window" aria-hidden="true">
+            <div class="demo-bar"><span class="demo-brand">FRANCOCLASS</span><span class="demo-dots"><i></i><i></i><i></i></span></div>
+            <div class="demo-main">
+              <div class="demo-kicker">ACADEMIC EXPERIENCE / ILLUSTRATIVE</div>
+              <div class="demo-heading">Bonjour, bienvenue.</div>
+              <div class="demo-chips"><span class="demo-chip active">Apprendre</span><span class="demo-chip">S'entraîner</span><span class="demo-chip">Évaluer</span><span class="demo-chip">Progresser</span></div>
+              <div class="demo-row">
+                <div class="demo-card"><div class="head">Parcours pédagogique</div><div class="big">01 / 04</div><div class="sub">Unités et compétences</div><div class="progress-track"><div class="progress-fill"></div></div></div>
+                <div class="demo-card"><div class="head">Évaluation formative</div><div class="big">A1</div><div class="sub">Niveau illustratif</div><div class="progress-track"><div class="progress-fill" style="width:47%;background:#87adb6"></div></div></div>
+              </div>
+              <div class="mini-table"><div class="mini-label">Progression par compétence</div><div class="mini-line"><span class="mini-dot"></span><span class="mini-stick"></span><span class="mini-score">Lecture</span></div><div class="mini-line"><span class="mini-dot alt"></span><span class="mini-stick short"></span><span class="mini-score">Écoute</span></div><div class="mini-line"><span class="mini-dot"></span><span class="mini-stick"></span><span class="mini-score">Écriture</span></div></div>
+            </div>
+          </div>
+          <div class="floating-note"><strong>LEARN → PRACTICE → ASSESS</strong><span>A connected French learning experience</span></div>
+          <div class="demo-caption">تصوّر بصري للمنتج — لا يعرض نتائج طلاب حقيقية</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section" id="schools" role="tabpanel" aria-labelledby="tab-schools" hidden>
+      <div class="shell section-content">
+        <div class="section-head">
+          <div><div class="overline">01 / BUILT FOR SCHOOLS</div><h2>قسم فرنسي أكثر تنظيمًا.<br>وقرارات تعليمية مبنية على نتائج.</h2></div>
+          <p class="section-lead">المشروع مصمم لخدمة المدرسة ومعلّم الفرنسية، وليس لاستبدال المعلم. نبدأ بالمناهج المصرية، مع مراجعة أكاديمية قبل نشر المحتوى.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">▦</div><h3>تنظيم المنهج</h3><p>بناء وحدات ودروس وأسئلة مرتبطة بالصف الدراسي والفصل والوحدة والمهارة، بعد اعتماد التصنيف علميًا.</p><span class="feature-tag">CURRICULUM STRUCTURE</span></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">✓</div><h3>تقييم مضبوط</h3><p>تدريب مستقل عن الامتحان، ومحاولات محدودة وعداد زمني اختياري وتصحيح آلي للأسئلة المناسبة.</p><span class="feature-tag">ASSESSMENT ENGINE</span></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">◷</div><h3>متابعة التقدّم</h3><p>تقارير تطور المستوى ومواطن الضعف لكل طالب، مع صلاحيات مخصصة للمدرسة والمعلم وولي الأمر.</p><span class="feature-tag">LEARNING INSIGHTS</span></article>
+        </div>
+        <div class="below-band"><div><strong>المدرسة شريك في نجاح التجربة التعليمية.</strong><span>نموذج التعاون المقترح قائم على اشتراكات الطلاب ومشاركة إيراد المدرسة من طلابها فقط، وفق اتفاق تعاقدي مستقل.</span></div><button type="button" class="band-btn" data-panel="contact">استكشف التعاون مع MADAR</button></div>
+      </div>
+    </section>
+
+    <section class="panel section" id="path" role="tabpanel" aria-labelledby="tab-path" hidden>
+      <div class="shell section-content">
+        <div class="section-head"><div><div class="overline">02 / HOW IT WORKS</div><h2>رحلة واحدة من الدرس<br>إلى نتيجة قابلة للفهم.</h2></div><p class="section-lead">مراحل متصلة بدل صفحات منفصلة، والطالب يعرف ما يتعلمه ولماذا وما الخطوة التالية.</p></div>
+        <div class="workflow">
+          <div class="step"><h3>المحتوى العلمي</h3><p>تحديد أهداف التعلم وإعداد الدرس وبنك الأسئلة تحت إشراف متخصصي اللغة الفرنسية.</p></div>
+          <div class="step"><h3>التدريب</h3><p>أنشطة للمراجعة دون ضغط وقت إجباري، تساعد الطالب على الفهم والممارسة قبل التقييم.</p></div>
+          <div class="step"><h3>الامتحان</h3><p>أسئلة وتوقيت ومحاولات بحسب سياسة التقييم، مع حفظ الإجابات واستكمال المحاولة عند الرجوع.</p></div>
+          <div class="step"><h3>التقرير والمتابعة</h3><p>نتيجة مفهومة للطالب وولي الأمر، ورؤية للمدرس تساعده في تحديد المهارات التي تحتاج دعمًا.</p></div>
+        </div>
+        <div class="workflow-callout"><p><strong>الخطوة التعليمية التالية لا تُحدَّد بالدرجة وحدها.</strong> نخطط لربط الأخطاء المتكررة بمراجعة موجهة لكل مهارة.</p><button class="band-btn" type="button" data-panel="audience">من يستخدم المنصة؟</button></div>
+      </div>
+    </section>
+
+    <section class="panel section" id="audience" role="tabpanel" aria-labelledby="tab-audience" hidden>
+      <div class="shell section-content">
+        <div class="section-head"><div><div class="overline">03 / THE EDUCATION ECOSYSTEM</div><h2>واجهة مناسبة لكل شخص.<br>والفرنسية للطالب.</h2></div><p class="section-lead">التعاملات والإدارة والتقارير بالعربية، بينما الدروس والأنشطة والامتحانات باللغة الفرنسية.</p></div>
+        <div class="person-grid">
+          <article class="person-card"><div class="role">SCHOOL & TEACHER</div><h3>الإدارة والمدرس</h3><p>تنظيم الطلاب والفصول والإشراف على الامتحانات، مع صلاحيات للمدرس ومتابعة مخصصة حسب المدرسة.</p><a href="https://tamereltaher-svg.github.io/aviation-matrix-360/admin-approval.html" target="_blank" rel="noopener noreferrer">مشاهدة بوابة الإدارة التجريبية <span>↗</span></a></article>
+          <article class="person-card"><div class="role">STUDENT JOURNEY</div><h3>الطالب</h3><p>مسار تدريبي باللغة الفرنسية، وأسئلة مرحلية، وامتحانات مع حفظ التقدم ومتابعة المحاولات.</p><a href="https://tamereltaher-svg.github.io/aviation-matrix-360/cloud-beta.html" target="_blank" rel="noopener noreferrer">دخول المنصة التجريبية <span>↗</span></a></article>
+          <article class="person-card"><div class="role">PARENT EXPERIENCE</div><h3>ولي الأمر</h3><p>حساب عربي واضح لتسجيل الطالب ومتابعة الحالة والنتائج، مع التحكم في مشاركة البيانات.</p><a href="https://tamereltaher-svg.github.io/aviation-matrix-360/enroll.html" target="_blank" rel="noopener noreferrer">تجربة صفحة التسجيل <span>↗</span></a></article>
+        </div>
+        <p class="footnote">الواجهات التجريبية قائمة، لكن تشغيل مدارس متعددة وعزل بيانات كل مدرسة يحتاج استكمالًا واختبارات مستقلة قبل الإطلاق التجاري.</p>
+      </div>
+    </section>
+
+    <section class="panel section last-section" id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+      <div class="shell section-content">
+        <div class="section-head"><div><div class="overline">04 / PARTNER WITH FRANCOCLASS</div><h2>نبدأ مع المدرسة.<br>ونقيس الأثر قبل التوسع.</h2></div><p class="section-lead">نبحث عن شراكات تجريبية واضحة الأهداف مع مدارس ترغب في تحسين تجربة تعلم الفرنسية وتقييمها.</p></div>
+        <div class="contact-layout">
+          <div class="contact-summary"><h3>ماذا تتضمن التجربة الأولية؟</h3><ul><li>تحديد المرحلة والصفوف المستهدفة بدقة.</li><li>مراجعة المحتوى العلمي وأسلوب التقييم.</li><li>تعريف أدوار المدرسة والمدرس وولي الأمر.</li><li>الاتفاق على طريقة الاشتراك والتقارير والخصوصية.</li><li>قياس الاستخدام والنتائج قبل أي توسع.</li></ul></div>
+          <form class="contact-copy" id="interest-form">
+            <label for="school-name">اسم المدرسة</label><input id="school-name" name="school" placeholder="أدخل اسم المدرسة" required maxlength="100" autocomplete="organization"/>
+            <label for="school-role">دورك في المدرسة</label><select id="school-role" name="role"><option value="إدارة المدرسة">إدارة المدرسة</option><option value="رئيس قسم اللغة الفرنسية">رئيس قسم اللغة الفرنسية</option><option value="مدرس لغة فرنسية">مدرس لغة فرنسية</option><option value="ولي أمر">ولي أمر</option><option value="أخرى">أخرى</option></select>
+            <label for="school-message">ما الذي تريد مناقشته؟</label><input id="school-message" name="message" placeholder="مثلاً: تجربة المنصة مع الصف الإعدادي" maxlength="220"/>
+            <button type="submit" class="primary-btn" style="justify-content:center;min-width:100%">نسخ طلب العرض التعريفي <span aria-hidden="true">⧉</span></button>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+            <p>لأن قناة استقبال الطلبات لم تُعتمد بعد، الزر ينسخ الطلب لتتم مشاركته مع فريق المشروع. لا يُرسل أي بيانات إلى خادم أو جهة خارجية.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot"><div class="shell foot-inner"><div class="foot-left"><span class="status-dot"></span><span>FRANCOCLASS · French Education for Schools</span></div><span><span class="tiny-gold">Powered by MADAR Hub 360</span> · Concept Preview</span></div></footer>
+  <script>
+  (function(){
+    'use strict';
+    const all=[...document.querySelectorAll('.panel')];
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    const known=new Set(all.map(x=>x.id));
+    function activate(id, updateHash){
+      if(!known.has(id))id='home';
+      for(const panel of all){const active=panel.id===id;panel.hidden=!active;panel.setAttribute('aria-hidden',String(!active));}
+      for(const tab of tabs){const active=tab.dataset.panel===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}
+      if(updateHash) history.replaceState(null,'','#'+id);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    document.querySelectorAll('[data-panel]').forEach(control=>{
+      control.addEventListener('click',e=>{
+        const id=control.dataset.panel;
+        if(id&&known.has(id)){e.preventDefault();activate(id,true);}
+      });
+    });
+    document.querySelector('.top-nav').addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();const index=tabs.indexOf(document.activeElement);if(index<0)return;
+      const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowLeft'?(index+1)%tabs.length:(index-1+tabs.length)%tabs.length;
+      tabs[next].focus();activate(tabs[next].dataset.panel,true);
+    });
+    addEventListener('hashchange',()=>activate(location.hash.slice(1),false));
+    activate(location.hash.slice(1)||'home',false);
+    document.querySelector('#interest-form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const name=document.querySelector('#school-name').value.trim();
+      const role=document.querySelector('#school-role').value;
+      const msg=document.querySelector('#school-message').value.trim();
+      const target=document.querySelector('#copy-status');
+      if(!name){target.textContent='أدخل اسم المدرسة أولاً.';return;}
+      const text=['طلب عرض تعريفي — FRANCOCLASS','اسم المدرسة: '+name,'الصفة: '+role,'موضوع النقاش: '+(msg||'تجربة المنصة'), 'المنتج: FRANCOCLASS | Powered by MADAR Hub 360'].join('\n');
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}
+        else{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-10000px';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('clipboard unavailable')}
+        target.textContent='تم نسخ الطلب. يمكن الآن مشاركته مع فريق المشروع.';
+      }catch(err){target.textContent='تعذر النسخ تلقائيًا. حدّد بيانات الطلب وانسخها يدويًا.';}
+    });
+  })();
+  </script>
+</body></html>
