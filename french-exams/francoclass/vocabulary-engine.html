@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091e31">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="FRANCOCLASS Vocabulary Engine — نموذج تفاعلي لشبكة المفردات الفرنسية والعلاقات اللغوية">
+<title>FRANCOCLASS | Vocabulary Knowledge Engine</title>
+<style>
+:root{--night:#0b263b;--night2:#143850;--gold:#c8a56b;--sand:#f8f2e6;--blue:#3279a5;--mint:#dcece5;--teal:#246d60;--ink:#132d40;--grey:#6c7d88;--line:#e2e8eb;--bg:#f4f6f6;--white:#fff;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}body{background:var(--bg);color:var(--ink);min-width:320px}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #b68c56;outline-offset:2px}a{text-decoration:none;color:inherit}
+header{background:var(--night);color:#fff;border-bottom:1px solid #ffffff12}.head{max-width:1480px;margin:auto;min-height:70px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:11px;align-items:center;direction:ltr;font-weight:850;letter-spacing:.08em}.brandmark{border-radius:9px;background:var(--gold);color:var(--night);width:36px;height:36px;display:grid;place-items:center;font-size:21px}.brand small{font-size:9px;display:block;letter-spacing:.18em;color:#d6c29c;margin-top:3px}.head-actions{display:flex;gap:10px;align-items:center}.head-actions a{font-size:12px;color:#d7e3e9;border:1px solid #ffffff26;border-radius:9px;padding:9px 12px}.head-actions a:hover{background:#ffffff12}
+.wrap{max-width:1480px;margin:auto;padding:26px 24px 38px}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.kicker{font-size:11px;font-weight:850;letter-spacing:.15em;color:#957341;text-transform:uppercase}.intro h1{font-size:clamp(25px,3.2vw,39px);margin:8px 0;line-height:1.2;letter-spacing:-.025em}.intro p{font-size:14px;line-height:1.7;color:var(--grey);margin:0;max-width:650px}.demo{color:#876b41;font-size:11px;white-space:nowrap;border:1px solid #e6d6b6;border-radius:30px;padding:8px 12px;background:#fff9ef;font-weight:800}
+.main{display:grid;grid-template-columns:225px minmax(0,1fr) 338px;gap:14px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 26px #1b4a600a;overflow:hidden;min-width:0}.pane-pad{padding:19px}.panel-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:850;margin-bottom:15px;gap:8px}.panel-label span{color:#71818b;font-size:11px;font-weight:650}
+.inputwrap{position:relative;display:flex;align-items:center}.glass{position:absolute;right:12px;color:#8494a0;pointer-events:none;font-size:16px}.search{background:#f6f8f9;border:1px solid #dce5ea;padding:12px 35px 12px 12px;border-radius:11px;width:100%;font-size:13px;color:var(--ink);outline:none;direction:ltr;text-align:left}.search:focus{border-color:#9cbbcd;background:white}.wordlist{margin:13px 0;display:grid;gap:5px;max-height:570px;overflow-y:auto}.word-btn{border:1px solid transparent;background:transparent;border-radius:11px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right;color:#163e57;min-width:0}.word-btn:hover{background:#f3f7f8}.word-btn.active{background:#f8f1e3;border-color:#e6d0a3}.word-btn .fr{display:block;text-align:left;direction:ltr;font-size:17px;font-weight:800;letter-spacing:.01em}.word-btn .ar{font-size:11px;color:#7c8d97}.word-tag{color:#8a6d43;background:#f4e5c8;padding:5px 7px;border-radius:7px;font-size:10px;white-space:nowrap}.empty{padding:20px;color:var(--grey);font-size:13px}.aside-foot{background:#f7f9fa;padding:13px 18px;color:#7d8c94;font-size:11px;line-height:1.65;border-top:1px solid var(--line)}
+.graph{padding:21px 23px 17px}.graph-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:4px}.mini{font-size:11px;color:#748a97;font-weight:800;letter-spacing:.12em}.sound{border:1px solid #dbe4e8;color:#28475c;background:#fff;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:800}.sound:hover{background:#f5f8fa}
+.word-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.word-head h2{font-size:clamp(30px,3.5vw,47px);margin:12px 0 1px;line-height:1.12;direction:ltr;text-align:right}.word-head p{margin:0;font-size:13px;color:#6c7e89}.kind{background:#eef4f7;color:#53738a;border:1px solid #d7e6ed;border-radius:30px;padding:8px 10px;font-size:11px;font-weight:800}
+.network{position:relative;margin:8px 0 0;width:100%;height:390px;border-radius:14px;background:radial-gradient(circle at 49% 49%,#f8f2e8 0%,#fafbfc 35%,#f2f6f8 95%);border:1px solid #e9eff1;overflow:hidden;direction:ltr}.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.network line{stroke:#bccdd6;stroke-width:1.4;stroke-dasharray:5 6}.network circle{fill:#c5ab7a}.central{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:172px;min-height:86px;background:var(--night);color:#fff;border-radius:17px;box-shadow:0 15px 28px #10384c27;padding:16px 12px;text-align:center;display:grid;place-content:center;gap:5px;z-index:1}.central strong{font-size:23px;letter-spacing:.01em;direction:ltr}.central small{font-size:10px;color:#d6c095;font-weight:750;letter-spacing:.12em}
+.orbit{position:absolute;transform:translate(-50%,-50%);z-index:2;width:128px;min-height:64px;border-radius:12px;border:1px solid #d6e3e8;background:rgba(255,255,255,.96);padding:9px 10px;box-shadow:0 4px 17px #1f4a5b13;text-align:center;color:#244c67;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .14s,background-color .14s}.orbit:hover{transform:translate(-50%,-50%) scale(1.035);border-color:#c4a46f}.orbit.active{border-color:#bd9a5f;background:#fff8e9;box-shadow:0 6px 20px #9c754625}.orbit .topl{font-size:10px;color:#93816b;font-weight:750}.orbit .txt{font-size:13px;font-weight:850;line-height:1.25;direction:auto}.hintline{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:11px;font-size:11px;color:#738794;line-height:1.5}
+.example{border-top:1px solid #ecf0f2;padding:16px 22px 20px}.example .eyebrow{font-size:10px}.example strong{font-size:18px;font-weight:800;color:#143d56;direction:ltr;display:block;text-align:left;margin:7px 0 5px;line-height:1.5}.example p{font-size:12px;color:#768a95;margin:0;line-height:1.5}
+.inspector{padding:19px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e4eaed;border-radius:11px;overflow:hidden;margin-bottom:19px;background:#f5f7f8;gap:2px;padding:3px}.tab{border:0;background:transparent;color:#6f8390;font-size:12px;font-weight:850;border-radius:8px;padding:10px 4px}.tab.active{background:#fff;color:#1c4a67;box-shadow:0 1px 5px #193f5113}
+.inspect-kicker{font-size:10px;color:#9a7b49;font-weight:900;letter-spacing:.11em;text-transform:uppercase}.inspect h3{font-size:19px;line-height:1.35;margin:9px 0 10px}.inspect p{font-size:13px;line-height:1.8;color:#657b8b;margin:0 0 14px}.ins-card{background:#f6f8f9;border:1px solid #e4eaed;border-radius:12px;padding:14px;margin-top:11px}.ins-card strong{display:block;font-size:13px;color:#174660;margin-bottom:6px}.ins-card p{margin:0;font-size:12px}.ins-card .fr{direction:ltr;display:block;font-weight:850;font-size:15px;text-align:left;margin:5px 0}.relation-row{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1f2}.relation-row:last-child{border-bottom:0}.r-label{color:#82929a;flex:0 0 35%;font-size:11px}.r-value{font-size:12px;font-weight:800;color:#254c65;direction:ltr;text-align:right;word-break:break-word}
+.link-action{border:0;background:#f7eedb;color:#80633c;font-weight:800;padding:8px 11px;border-radius:8px;margin-top:9px;font-size:12px}
+.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.form-card{border:1px solid #dfe7eb;background:#f9fbfc;padding:13px;border-radius:11px}.form-card small{display:block;font-size:11px;color:#758b98;margin-bottom:5px}.form-card strong{font-size:17px;color:#174664;direction:ltr}.form-card p{font-size:11px;margin:7px 0 0;color:#7b8991}
+.mapflag{background:#fff5e7;border:1px solid #ead8b8;border-radius:10px;padding:14px;font-size:13px;color:#795d34;line-height:1.8}.mapflag b{display:block;margin-bottom:5px}.maplist{margin:13px 0;display:grid;gap:9px}.mapitem{background:#f6f9fa;padding:12px;border:1px solid #e2eaee;border-radius:9px}.mapitem b{display:block;font-size:12px;margin-bottom:5px}.mapitem small{font-size:11px;color:#788b96}
+.section-title{font-weight:850;font-size:12px;color:#5d7584;margin:0 0 10px}.miniquest{font-size:14px;color:#1d435b;line-height:1.8;font-weight:850;margin-bottom:11px}.choice{display:grid;gap:9px}.choice button{border:1px solid #d6e3e9;border-radius:10px;padding:12px;text-align:center;background:#fff;color:#28526d;font-weight:850;direction:ltr}.choice button:hover{background:#f5f9fb}.choice button:disabled{opacity:1;cursor:default}.choice button.right{background:#e5f4ea;border-color:#79af91;color:#206748}.choice button.wrong{background:#fff0ed;border-color:#d79b8d;color:#a14942}.resp{margin-top:11px;padding:12px;background:#eaf5ee;color:#267151;font-size:12px;border-radius:10px;line-height:1.7}.resp.bad{background:#fff4ef;color:#a35246}.reset{margin-top:12px;border:1px solid #cbdde6;background:white;border-radius:10px;color:#355d76;padding:10px 13px;font-weight:800;font-size:12px}
+.foot{margin-top:14px;color:#81919a;font-size:11px;line-height:1.5;display:flex;justify-content:space-between;gap:20px;align-items:center}
+@media(max-width:1150px){.main{grid-template-columns:185px minmax(0,1fr)}.panel.inspector-panel{grid-column:2}.inspector{padding:18px}.network{height:380px}}
+@media(max-width:740px){.wrap{padding:17px 12px 27px}.intro{margin-bottom:15px}.intro .demo{display:none}.intro h1{font-size:27px}.main{display:flex;flex-direction:column}.panel{width:100%}.bank{order:1}.middle{order:2}.inspector-panel{order:3}.wordlist{max-height:none;display:flex;gap:7px;overflow-x:auto;margin:10px 0 5px;padding-bottom:4px}.word-btn{min-width:128px;flex:0 0 auto;padding:9px 11px}.word-btn .fr{font-size:16px}.word-btn .ar{font-size:10px}.pane-pad{padding:13px}.graph{padding:16px}.network{height:350px}.central{width:140px;min-height:72px}.central strong{font-size:21px}.orbit{width:105px;min-height:62px;padding:6px}.orbit .topl{font-size:9px}.orbit .txt{font-size:11px}.foot{flex-direction:column;align-items:start}.head{padding:12px}.head-actions a{padding:8px;font-size:10px}}
+@media(max-width:390px){.network{height:325px}.orbit{width:90px}.central{width:128px}.network .orbit .txt{font-size:10px}.network .orbit .topl{font-size:8px}.word-head h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="head"><a href="./" class="brand"><span class="brandmark">F</span><span>FRANCOCLASS<small>POWERED BY MADAR</small></span></a><div class="head-actions"><a href="./lecon-01-focus.html">جرّب الدرس</a><a href="./">الرئيسية</a></div></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="kicker">FRANCOCLASS · KNOWLEDGE ENGINE · PROTOTYPE</div><h1>الكلمة مش لوحدها. دي شبكة معرفة.</h1><p>اختار أي مفردة، واكتشف صيغها وقواعدها وعلاقاتها بالمواقف والجمل. جرّب بنفسك إزاي نفس المعرفة تخدم أكتر من درس.</p></div><span class="demo">نموذج تجريبي مستقل</span></section>
+<div class="main">
+<aside class="panel bank"><div class="pane-pad"><div class="panel-label">بنك المفردات <span id="wordcount">0 مفردات</span></div><div class="inputwrap"><input class="search" type="search" id="search" aria-label="بحث في المفردات" placeholder="Rechercher un mot…"><span class="glass">⌕</span></div><div class="wordlist" id="bank"></div></div><div class="aside-foot">الكلمة تظهر مرة واحدة في النواة؛ استعمالاتها وصيغها تتصل بها كعلاقات مستقلة.</div></aside>
+<section class="panel middle"><div class="graph"><div class="graph-top"><span class="mini">KNOWLEDGE GRAPH · العلاقات الحقيقية المقترحة</span><button id="speak" class="sound" type="button" title="النطق الفرنسي">◖)) استمع</button></div><div class="word-head"><div><h2 id="wordTitle" lang="fr">trousse</h2><p id="wordArabic">مقلمة</p></div><span id="wordKind" class="kind">Nom féminin</span></div><div class="network" id="network" aria-label="شبكة علاقات تفاعلية"><svg aria-hidden="true" viewBox="0 0 600 390" preserveAspectRatio="none"><g id="edges"></g><circle cx="300" cy="195" r="7"></circle></svg><div class="central"><strong id="centerWord" lang="fr">trousse</strong><small>LEXICAL CORE</small></div><div id="orbitArea"></div></div><div class="hintline"><span>اضغط على أي علاقة لعرض تفسيرها</span><span>6 CONNECTIONS</span></div></div><div class="example"><span class="eyebrow">EXEMPLE EN CONTEXTE · مثال</span><strong id="sentence" lang="fr">Je voudrais une trousse bleue.</strong><p id="sentenceArabic">أودّ مقلمة زرقاء.</p></div></section>
+<aside class="panel inspector-panel"><div class="inspector"><div class="tabs" role="tablist" aria-label="أقسام تفاصيل المفردة"><button class="tab active" id="tab-rel" role="tab" aria-selected="true" data-tab="rel" type="button">العلاقات</button><button class="tab" id="tab-form" role="tab" aria-selected="false" data-tab="form" type="button">الصيغ</button><button class="tab" id="tab-learn" role="tab" aria-selected="false" data-tab="learn" type="button">التعلم</button></div><div class="inspect" id="inspector" aria-live="polite"></div></div></aside>
+</div>
+<div class="foot"><span>FRANCOCLASS Vocabulary Engine · كل الروابط المعروضة بيانات توضيحية قابلة للمراجعة الأكاديمية.</span><span>لا ربط بمنهج رسمي · لا تسجيل بيانات طلاب · لا قاعدة بيانات مباشرة</span></div>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const nodeData=[
+{id:"trousse",text:"trousse",ar:"مقلمة",kind:"Nom féminin",lemma:"trousse",forms:[["trousse","مفرد مؤنث"],["trousses","جمع مؤنث"]],ex:"Je voudrais une trousse bleue.",exAr:"أودّ مقلمة زرقاء.",edges:[
+{type:"النوع",label:"féminin",explain:"trousse اسم مؤنث، وتؤثر هذه المعلومة في اختيار أداة النكرة وفي مطابقة الصفات.",example:"une trousse"},
+{type:"أداة النكرة",label:"une",target:"une",explain:"الاسم المفرد المؤنث يأتي هنا مع une.",example:"une trousse"},
+{type:"وصف الأداة",label:"bleue",target:"bleue",explain:"صفة اللون bleue تتفق مع الاسم المؤنث trousse في هذا المثال.",example:"une trousse bleue"},
+{type:"تصنيف",label:"Objets scolaires",explain:"ينتمي اسم trousse إلى مجموعة أدوات المدرسة، ويمكن استعمال نفس التصنيف في دروس متعددة.",example:"stylo · trousse · gomme"},
+{type:"الموقف",label:"Demander",target:"voudrais",explain:"المفردة تظهر في موقف طلب شيء بأدب؛ Je voudrais تعبر عن الطلب المهذب.",example:"Je voudrais une trousse."},
+{type:"المقارنة",label:"stylo",target:"stylo",explain:"stylo اسم مذكر، بينما trousse اسم مؤنث. المقارنة تساعد في تعلم un / une.",example:"un stylo / une trousse"}]},
+{id:"stylo",text:"stylo",ar:"قلم جاف",kind:"Nom masculin",lemma:"stylo",forms:[["stylo","مفرد مذكر"],["stylos","جمع مذكر"]],ex:"Je voudrais un stylo bleu.",exAr:"أودّ قلمًا جافًا أزرق.",edges:[
+{type:"النوع",label:"masculin",explain:"stylo اسم مذكر، لذا تستخدم معه أداة النكرة un في المفرد.",example:"un stylo"},
+{type:"أداة",label:"un",target:"un",explain:"نستخدم un قبل اسم مفرد مذكر مثل stylo.",example:"un stylo"},
+{type:"صفة",label:"bleu",target:"bleu",explain:"تستخدم صيغة الصفة bleu مع stylo المذكر.",example:"un stylo bleu"},
+{type:"تصنيف",label:"Objets scolaires",explain:"كلمة stylo ضمن أدوات الفصل.",example:"un stylo · une trousse"},
+{type:"الموقف",label:"Demander",target:"voudrais",explain:"يمكن استعمال طلب مهذب للحصول على القلم.",example:"Je voudrais un stylo."},
+{type:"مقارنة",label:"trousse",target:"trousse",explain:"الفرق بين stylo و trousse يظهر في أداة النكرة واتفاق الصفة.",example:"un stylo bleu / une trousse bleue"}]},
+{id:"bleu",text:"bleu",ar:"أزرق",kind:"Adjectif · lemme",lemma:"bleu",forms:[["bleu","مذكر مفرد"],["bleue","مؤنث مفرد"],["bleus","مذكر جمع"],["bleues","مؤنث جمع"]],ex:"Un stylo bleu. Une trousse bleue.",exAr:"قلم أزرق. مقلمة زرقاء.",edges:[
+{type:"المدخل الأساسي",label:"bleu",explain:"bleu هو المدخل المعجمي للصفة، وله صيغ نحوية مرتبطة به.",example:"bleu / bleue / bleus / bleues"},
+{type:"صيغة",label:"bleue",target:"bleue",explain:"bleue صيغة المؤنث المفرد من الصفة bleu.",example:"une trousse bleue"},
+{type:"قاعدة",label:"Accord",explain:"هذه الصفة تتغير حسب جنس الاسم وعدده. لا نحفظ العلاقة مع كل اسم كمدخل مستقل.",example:"un stylo bleu / des stylos bleus"},
+{type:"مجموعة",label:"Les couleurs",explain:"الصفة تنتمي إلى مفردات الألوان، وترتبط بصفات أخرى مثل vert و rouge.",example:"bleu · vert · rouge"},
+{type:"وصف",label:"stylo",target:"stylo",explain:"صيغة المذكر المفرد تظهر مع stylo.",example:"un stylo bleu"},
+{type:"موقف",label:"Décrire",target:"trousse",explain:"اللون يضيف معلومة إلى الاسم عندما نصف شيئًا.",example:"une trousse bleue"}]},
+{id:"bleue",text:"bleue",ar:"زرقاء",kind:"Forme · féminin singulier",lemma:"bleu",forms:[["bleu","مدخل الصفة / مذكر مفرد"],["bleue","مؤنث مفرد"],["bleus","مذكر جمع"],["bleues","مؤنث جمع"]],ex:"La trousse est bleue.",exAr:"المقلمة زرقاء.",edges:[
+{type:"يرجع إلى",label:"bleu",target:"bleu",explain:"bleue ليست مدخلًا معجميًا مستقلًا بالكامل؛ إنها صيغة مؤنثة للصفة bleu.",example:"bleu → bleue"},
+{type:"النوع",label:"féminin",explain:"الصيغة bleue تناسب اسمًا مؤنثًا مفردًا في هذا الاستخدام.",example:"une trousse bleue"},
+{type:"قاعدة",label:"Accord",explain:"نختار صيغة الصفة بالاعتماد على خصائص الاسم النحوية.",example:"un stylo bleu / une trousse bleue"},
+{type:"موقف",label:"Décrire",explain:"تسمح لنا الصفة بوصف شيء بطريقة محددة.",example:"La trousse est bleue."},
+{type:"اسم",label:"trousse",target:"trousse",explain:"العلاقة بين bleue و trousse تظهر هنا في سياق الجملة، ولا تعني أن الصفة ملازمة للاسم دائمًا.",example:"une trousse bleue"},
+{type:"سياق مشابه",label:"gomme",target:"gomme",explain:"يمكن استبدال الاسم بممحاة واستخدام الصفة المؤنثة.",example:"une gomme bleue"}]},
+{id:"gomme",text:"gomme",ar:"ممحاة",kind:"Nom féminin",lemma:"gomme",forms:[["gomme","مفرد مؤنث"],["gommes","جمع مؤنث"]],ex:"Je voudrais une gomme verte.",exAr:"أودّ ممحاة خضراء.",edges:[
+{type:"النوع",label:"féminin",explain:"gomme اسم مؤنث مفرد في المثال.",example:"une gomme"},
+{type:"أداة",label:"une",target:"une",explain:"une تتوافق مع الاسم المفرد المؤنث.",example:"une gomme"},
+{type:"وصف",label:"verte",target:"verte",explain:"verte صيغة المؤنث المفرد من vert.",example:"une gomme verte"},
+{type:"تصنيف",label:"Objets scolaires",explain:"تنتمي الكلمة إلى أدوات الفصل.",example:"gomme · trousse · stylo"},
+{type:"طلب",label:"voudrais",target:"voudrais",explain:"يمكن استخدامها في طلب مهذب.",example:"Je voudrais une gomme."},
+{type:"مقارنة",label:"trousse",target:"trousse",explain:"الاسمان مؤنثان، ويمكن مقارنة وصفهما.",example:"une gomme verte / une trousse bleue"}]},
+{id:"vert",text:"vert",ar:"أخضر",kind:"Adjectif · lemme",lemma:"vert",forms:[["vert","مذكر مفرد"],["verte","مؤنث مفرد"],["verts","مذكر جمع"],["vertes","مؤنث جمع"]],ex:"Un stylo vert. Une gomme verte.",exAr:"قلم أخضر. ممحاة خضراء.",edges:[
+{type:"مدخل أساسي",label:"vert",explain:"الصفة vert مدخل أساسي له عدة صيغ بحسب الجنس والعدد.",example:"vert · verte · verts · vertes"},
+{type:"صيغة",label:"verte",target:"verte",explain:"في المفرد المؤنث تصبح vert → verte.",example:"une gomme verte"},
+{type:"القاعدة",label:"Accord",explain:"يتم اختيار الصيغة بناءً على النوع والعدد.",example:"un stylo vert / une gomme verte"},
+{type:"مجموعة",label:"Les couleurs",explain:"تُستخدم الصفة لتحديد اللون، ضمن مجموعة الألوان.",example:"vert · bleu"},
+{type:"مقارنة",label:"bleu",target:"bleu",explain:"كلتا الكلمتين صفات ألوان، لكن صيغ التأنيث تختلف.",example:"bleu→bleue, vert→verte"},
+{type:"سياق",label:"gomme",target:"gomme",explain:"تظهر الصفة المؤنثة لوصف gomme.",example:"une gomme verte"}]},
+{id:"verte",text:"verte",ar:"خضراء",kind:"Forme · féminin singulier",lemma:"vert",forms:[["vert","مدخل أساسي"],["verte","مؤنث مفرد"],["verts","مذكر جمع"],["vertes","مؤنث جمع"]],ex:"Une gomme verte.",exAr:"ممحاة خضراء.",edges:[
+{type:"يرجع إلى",label:"vert",target:"vert",explain:"verte صيغة مؤنثة للصفة vert.",example:"vert / verte"},
+{type:"نوع",label:"féminin",explain:"هذه صيغة المفرد المؤنث.",example:"verte"},
+{type:"قاعدة",label:"Accord",explain:"التأنيث يظهر في المطابقة بين الاسم والصفة.",example:"une gomme verte"},
+{type:"اسم في السياق",label:"gomme",target:"gomme",explain:"يمكن وصف gomme المؤنثة باستخدام verte.",example:"une gomme verte"},
+{type:"مقارنة",label:"bleue",target:"bleue",explain:"الصيغتان مؤنثتان، وهما ناتجتا قاعدتين صرفيتين متشابهتين جزئيًا.",example:"bleue / verte"},
+{type:"فئة",label:"Les couleurs",explain:"verte تصف لونًا.",example:"une feuille verte"}]},
+{id:"une",text:"une",ar:"أداة نكرة للمؤنث",kind:"Déterminant · féminin singulier",lemma:"un",forms:[["un","مذكر مفرد"],["une","مؤنث مفرد"],["des","صيغة جمع نكرة"]],ex:"Une trousse et une gomme.",exAr:"مقلمة وممحاة.",edges:[
+{type:"النوع",label:"féminin",explain:"une تستخدم في هذا السياق مع الأسماء المفردة المؤنثة.",example:"une trousse"},
+{type:"المذكر",label:"un",target:"un",explain:"un تقابل une في صيغة المذكر المفرد.",example:"un stylo"},
+{type:"اسم",label:"trousse",target:"trousse",explain:"trousse اسم مفرد مؤنث، لذلك يمكن أن تسبقها une.",example:"une trousse"},
+{type:"اسم",label:"gomme",target:"gomme",explain:"gomme اسم مفرد مؤنث.",example:"une gomme"},
+{type:"وظيفة",label:"Déterminant",explain:"أداة النكرة تسبق الاسم وتحدد سياق التعريف/التنكير.",example:"une gomme"},
+{type:"مقارنة",label:"pluriel",explain:"في الجمع نستخدم عادة des في هذا النوع من التراكيب، مع وجود قواعد واستثناءات سياقية.",example:"des trousses"}]},
+{id:"un",text:"un",ar:"أداة نكرة للمذكر",kind:"Déterminant · masculin singulier",lemma:"un",forms:[["un","مذكر مفرد"],["une","مؤنث مفرد"],["des","صيغة جمع نكرة"]],ex:"Un stylo bleu.",exAr:"قلم جاف أزرق.",edges:[
+{type:"النوع",label:"masculin",explain:"un تستخدم مع الاسم المفرد المذكر هنا.",example:"un stylo"},
+{type:"المؤنث",label:"une",target:"une",explain:"une تقابل un مع الاسم المؤنث.",example:"une trousse"},
+{type:"اسم",label:"stylo",target:"stylo",explain:"stylo مذكر مفرد ويأتي معه un.",example:"un stylo"},
+{type:"وظيفة",label:"Déterminant",explain:"تحديد الجنس والعدد والسياق النحوي للاسم.",example:"un stylo"},
+{type:"وصف",label:"bleu",target:"bleu",explain:"الصفة bleu تناسب هنا اسمًا مذكرًا مفردًا.",example:"un stylo bleu"},
+{type:"جمع",label:"des",explain:"في الجمع المعتاد نستخدم des مع الأسماء النكرة.",example:"des stylos"}]},
+{id:"voudrais",text:"voudrais",ar:"أودّ / أريد بأدب",kind:"Verbe · forme conjuguée",lemma:"vouloir",forms:[["vouloir","المصدر"],["je voudrais","متكلم مفرد، شرطي حاضر"],["tu voudrais","مخاطب مفرد، شرطي حاضر"],["il/elle voudrait","غائب مفرد، شرطي حاضر"]],ex:"Je voudrais une trousse bleue.",exAr:"أودّ مقلمة زرقاء.",edges:[
+{type:"المصدر",label:"vouloir",target:"vouloir",explain:"voudrais هو شكل مصرف من الفعل vouloir.",example:"vouloir → voudrais"},
+{type:"زمن وصيغة",label:"Conditionnel",explain:"الصيغة je voudrais في الشرطي الحاضر تُستخدم كثيرًا للتعبير عن طلب مهذب.",example:"Je voudrais..."},
+{type:"الفاعل",label:"je",explain:"تأتي voudrais هنا مع ضمير المتكلم المفرد je.",example:"Je voudrais"},
+{type:"وظيفة تواصلية",label:"Politesse",explain:"المعنى ليس كلمة واحدة فقط؛ الجملة تؤدي وظيفة اجتماعية هي الطلب بأدب.",example:"Je voudrais un stylo."},
+{type:"مفردة مرتبطة",label:"trousse",target:"trousse",explain:"يمكن طلب مقلمة باستخدام هذا الفعل.",example:"Je voudrais une trousse."},
+{type:"مفردة مرتبطة",label:"gomme",target:"gomme",explain:"نفس البنية تعمل مع أشياء جديدة.",example:"Je voudrais une gomme."}]},
+{id:"vouloir",text:"vouloir",ar:"يريد",kind:"Verbe · infinitif",lemma:"vouloir",forms:[["vouloir","المصدر"],["je veux","المضارع، أنا أريد"],["je voudrais","الشرطي الحاضر، أودّ"],["nous voulons","المضارع، نحن نريد"]],ex:"Je veux écrire. Je voudrais un stylo.",exAr:"أريد أن أكتب. أودّ قلمًا.",edges:[
+{type:"المصدر",label:"vouloir",explain:"هذا هو الشكل المرجعي للفعل.",example:"vouloir"},
+{type:"تصريف",label:"voudrais",target:"voudrais",explain:"يُستخدم في طلب مهذب بصيغة الشرطي الحاضر.",example:"Je voudrais..."},
+{type:"تصريف",label:"veux",explain:"je veux من المضارع، وهي أكثر مباشرة من je voudrais عند الطلب.",example:"Je veux..."},
+{type:"مهارة",label:"Demander",explain:"الفعل يخدم مواقف التعبير عن الرغبة والطلب.",example:"Je voudrais un livre."},
+{type:"تركيب",label:"Je voudrais",target:"voudrais",explain:"صيغة مهمة في مهارات المحادثة.",example:"Je voudrais une gomme."},
+{type:"موقف",label:"En classe",explain:"يظهر هذا التركيب في مواقف الفصل.",example:"Je voudrais un stylo."}]}
+];
+const byId=new Map(nodeData.map(x=>[x.id,x]));
+let chosen="trousse",tab="rel",edgeAt=2,answered=null,query="";
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function questionFor(id){
+ const q={
+ trousse:["Complète : ___ trousse bleue.",["un","une"],"une","trousse اسم مفرد مؤنث، لذا نستخدم une."],
+ stylo:["Complète : ___ stylo bleu.",["une","un"],"un","stylo مذكر مفرد، لذا نستخدم un."],
+ bleu:["Choisis : une trousse ___ .",["bleu","bleue"],"bleue","trousse مؤنث؛ الصيغة الصحيحة bleue."],
+ bleue:["Complète : une trousse ___ .",["bleue","bleu"],"bleue","الصفة يجب أن توافق الاسم المؤنث."],
+ gomme:["Complète : ___ gomme verte.",["un","une"],"une","gomme اسم مؤنث."],
+ vert:["Complète : une gomme ___ .",["vert","verte"],"verte","verte صيغة التأنيث من vert."],
+ verte:["Complète : une gomme ___ .",["vert","verte"],"verte","gomme مؤنث، لذا نختار verte."],
+ un:["Complète : ___ stylo.",["une","un"],"un","un يناسب stylo المذكر."],
+ une:["Complète : ___ trousse.",["un","une"],"une","une يناسب trousse المؤنثة."],
+ voudrais:["Quelle forme exprime une demande polie ?",["Je veux...","Je voudrais..."],"Je voudrais...","الصيغة Je voudrais أكثر تهذيبًا في هذا السياق."],
+ vouloir:["Quelle forme est liée à une demande polie ?",["Je voudrais...","Je veux..."],"Je voudrais...","voudrais مشتقة من vouloir في الشرطي الحاضر."]
+ };return q[id]||q.trousse
+}
+function renderBank(){
+ let result=nodeData.filter(w=>(w.text+" "+w.ar+" "+w.kind).toLowerCase().includes(query.toLowerCase()));
+ $("wordcount").textContent=nodeData.length+" مفردات/صيغ";
+ $("bank").innerHTML=result.length?result.map(x=>'<button class="word-btn'+(x.id===chosen?" active":"")+'" data-word="'+esc(x.id)+'" type="button" aria-pressed="'+(x.id===chosen)+'"><span><b class="fr" lang="fr">'+esc(x.text)+'</b><small class="ar">'+esc(x.ar)+'</small></span><span class="word-tag">'+(x.id===x.lemma?"CORE":"FORM")+'</span></button>').join(""):'<div class="empty">مفيش كلمة مطابقة للبحث.</div>';
+ $("bank").querySelectorAll("[data-word]").forEach(el=>el.onclick=()=>selectWord(el.dataset.word));
+}
+function positions(){return [[50,12],[83,28],[83,72],[50,89],[17,72],[17,28]];}
+function renderGraph(){
+ const w=byId.get(chosen);$("wordTitle").textContent=w.text;$("wordArabic").textContent=w.ar;$("wordKind").textContent=w.kind;$("centerWord").textContent=w.text;$("sentence").textContent=w.ex;$("sentenceArabic").textContent=w.exAr;
+ const pts=positions();const g=$("edges");g.replaceChildren();
+ w.edges.forEach((e,j)=>{const p=pts[j];const line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",300);line.setAttribute("y1",195);line.setAttribute("x2",p[0]*6);line.setAttribute("y2",p[1]*3.9);g.appendChild(line);});
+ $("orbitArea").innerHTML=w.edges.map((e,j)=>'<button class="orbit'+(edgeAt===j?" active":"")+'" type="button" data-edge="'+j+'" style="left:'+pts[j][0]+'%;top:'+pts[j][1]+'%" aria-pressed="'+(edgeAt===j)+'"><span class="topl">'+esc(e.type)+'</span><span class="txt" lang="fr">'+esc(e.label)+'</span></button>').join("");
+ $("orbitArea").querySelectorAll("[data-edge]").forEach(el=>el.onclick=()=>{edgeAt=Number(el.dataset.edge);tab="rel";renderGraph();renderInspect();});
+}
+function renderInspect(){
+ for(const el of document.querySelectorAll("[data-tab]")){el.classList.toggle("active",el.dataset.tab===tab);el.setAttribute("aria-selected",String(el.dataset.tab===tab));}
+ const w=byId.get(chosen);let output="";
+ if(tab==="rel"){
+  const e=w.edges[edgeAt];
+  output='<div class="inspect-kicker">RELATIONSHIP DETAIL / تفسير العلاقة</div><h3>'+esc(e.label)+'</h3><p>'+esc(e.explain)+'</p><div class="ins-card"><strong>الجملة التي تُظهر العلاقة</strong><span class="fr" lang="fr">'+esc(e.example)+'</span></div>';
+  output+='<div class="ins-card"><strong>الرابطة المعرفية</strong><div class="relation-row"><span class="r-label">المصدر</span><span class="r-value">'+esc(w.text)+'</span></div><div class="relation-row"><span class="r-label">نوع العلاقة</span><span class="r-value">'+esc(e.type)+'</span></div><div class="relation-row"><span class="r-label">الهدف</span><span class="r-value">'+esc(e.label)+'</span></div></div>';
+  if(e.target&&byId.has(e.target))output+='<button class="link-action" id="openTarget" type="button">افتح المفردة المرتبطة: '+esc(e.target)+' ↗</button>';
+  output+='<div class="ins-card"><strong>ليه ده مهم؟</strong><p>المعلم يستخدم نفس الرابط في أكثر من مثال، والطالب يقدر ينتقل منه لمعلومة مرتبطة من غير ما يتعلمها من الصفر.</p></div>';
+ }else if(tab==="form"){
+  output='<div class="inspect-kicker">MORPHOLOGY ENGINE / الصيغ</div><h3>الكلمة الأساسية: <span lang="fr">'+esc(w.lemma)+'</span></h3><p>بنفصل المفردة المرجعية عن صيغها. التصريف والمطابقة يتحسبوا من قاعدة لغوية، مش من حفظ كل جملة.</p><div class="forms">'+w.forms.map(f=>'<div class="form-card"><small>'+esc(f[1])+'</small><strong lang="fr">'+esc(f[0])+'</strong></div>').join("")+'</div>';
+  if(w.lemma!==chosen&&byId.has(w.lemma))output+='<button class="link-action" id="openLemma" type="button">افتح المدخل الأساسي: '+esc(w.lemma)+' ↗</button>';
+  output+='<div class="ins-card"><strong>ملاحظة تصميمية</strong><p>كل صيغة لها معرف مستقل إن احتجنا تقييمها أو ربطها بأمثلة، لكن ترجع إلى أصلها المعجمي المشترك.</p></div>';
+ }else if(tab==="learn"){
+  const q=questionFor(chosen);
+  output='<div class="inspect-kicker">LEARNING ENGINE / التعلم</div><h3>من المعرفة إلى التقييم</h3><p>نموذج سؤال مبني على خصائص المفردة وعلاقاتها. التجربة هنا لا تسجل أي نتائج طلاب.</p><div class="ins-card"><div class="section-title">سؤال مصغّر · Essai</div><div class="miniquest" lang="fr">'+esc(q[0])+'</div><div class="choice">'+q[1].map(a=>'<button type="button" data-answer="'+esc(a)+'" class="'+(answered===a?(a===q[2]?"right":"wrong"):"")+'" '+(answered!==null?"disabled":"")+'>'+esc(a)+'</button>').join("")+'</div>'+(answered!==null?'<div class="resp'+(answered===q[2]?"":" bad")+'">'+(answered===q[2]?"إجابة صحيحة. ":"لسه محتاج مراجعة. ")+esc(q[3])+'</div>':'')+'<button class="reset" id="reset" type="button">سؤال جديد ↻</button></div>';
+  output+='<div class="mapflag" style="margin-top:15px"><b>الربط بالمناهج: لم يتم بعد</b>الوحدة والصف والسنة الدراسية ونسخة المنهج محتاجين مراجعة علمية قبل النشر. هنا بنعرض إمكانيات المحرك فقط.</div>';
+ }
+ $("inspector").innerHTML=output;
+ const target=$("openTarget");if(target)target.onclick=()=>selectWord(w.edges[edgeAt].target);
+ const lemma=$("openLemma");if(lemma)lemma.onclick=()=>selectWord(w.lemma);
+ $("inspector").querySelectorAll("[data-answer]").forEach(el=>el.onclick=()=>{answered=el.dataset.answer;renderInspect();});
+ const reset=$("reset");if(reset)reset.onclick=()=>{answered=null;renderInspect();};
+}
+function selectWord(id){if(!byId.has(id))return;chosen=id;edgeAt=0;tab="rel";answered=null;renderBank();renderGraph();renderInspect();}
+$("search").addEventListener("input",ev=>{query=ev.target.value;renderBank();});
+for(const el of document.querySelectorAll("[data-tab]"))el.onclick=()=>{tab=el.dataset.tab;renderInspect();};
+$("speak").onclick=()=>{
+ if(!("speechSynthesis" in window))return alert("النطق غير متاح في المتصفح الحالي.");
+ const speech=new SpeechSynthesisUtterance(byId.get(chosen).text);speech.lang="fr-FR";speech.rate=.85;
+ try{window.speechSynthesis.cancel();window.speechSynthesis.speak(speech);}catch(err){alert("النطق غير متاح على هذا الجهاز.");}
+};
+renderBank();renderGraph();renderInspect();
+})();
+</script>
+</body>
+</html>
