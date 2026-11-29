@@ -51,18 +51,33 @@ a{text-decoration:none}.top{background:var(--navy);color:white;min-height:68px;d
 @media(max-width:680px){.top{padding:12px 14px}.powered{display:none}.app{padding:15px 12px 23px}.intro{margin-bottom:14px}.intro h1{font-size:25px}.intro .sample{display:none}.workspace{display:block}.sidebar{display:none}.learning{min-height:0}.lesson-head{padding:17px 17px 0}.stage-content{padding:7px 17px 18px;min-height:330px}.navigation{padding:14px 17px}.scene{padding:13px}.choice-grid{gap:7px}.choice{padding:13px 5px}.choice strong{font-size:12px}.choice .obj{font-size:34px}.builder,.compare{gap:8px}.wordcard strong{font-size:16px}.footerline{flex-direction:column;align-items:flex-start}.top-btn{font-size:11px}}
 @media(max-width:360px){.choice-grid{grid-template-columns:1fr 1fr}.intro h1{font-size:22px}.navigation .counter{display:none}.next{min-width:103px}.scene-dialogue strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media(min-width:681px){.top-btn{display:none}}</style>
+@media(min-width:681px){.top-btn{display:none}}
+/* French-to-Arabic contextual glosses — hidden when learning without translation. */
+.gloss{border-bottom:1.5px dotted #b68c4c;cursor:help;text-decoration:none;border-radius:2px;transition:background-color .14s}
+.gloss:hover,.gloss:focus-visible{background:#faedcb;outline:2px solid #d4b57e;outline-offset:2px}
+button .gloss{cursor:inherit}
+body.hide-gloss .gloss{border-bottom-color:transparent;background:transparent;outline:none;cursor:inherit}
+.translation-tip{position:fixed;z-index:500;pointer-events:none;max-width:min(310px,calc(100vw - 24px));min-width:128px;padding:11px 14px;background:#102f48;color:white;border:1px solid #bd9d66;border-radius:11px;box-shadow:0 13px 34px #06243a43;text-align:right;direction:rtl}
+.translation-tip[hidden]{display:none}
+.translation-tip .ar{display:block;font-weight:750;font-size:15px;line-height:1.7}
+.translation-tip .fr{display:block;font-size:11px;color:#d2c3a9;margin-top:3px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.translation-help{font-size:12px;color:#547189;margin:-6px 0 17px;line-height:1.6}
+.translation-toggle[aria-pressed="true"]{border-color:#d3b47b;background:#b58f59;color:#08263b}
+.translation-toggle[aria-pressed="false"]{background:transparent;color:#f7eddb}
+@media(max-width:680px){.translation-help{padding:0 3px;margin:0 0 12px}.top-side{gap:7px}.top-btn{padding:8px 9px;font-size:11px}}
+</style>
 </head>
 <body>
 <header class="top">
 <a class="brand" href="./" aria-label="FRANCOCLASS — accueil"><span class="brand-mark">F</span> FRANCOCLASS</a>
-<div class="top-side"><span class="powered">POWERED BY MADAR</span><button id="toggleMap" class="top-btn" type="button" aria-expanded="false">Voir les liens</button></div>
+<div class="top-side"><span class="powered">POWERED BY MADAR</span><button id="translationToggle" class="top-btn translation-toggle" type="button" aria-pressed="true" title="Afficher ou cacher les traductions en arabe">Traduction : ON</button><button id="toggleMap" class="top-btn" type="button" aria-expanded="false">Voir les liens</button></div>
 </header>
 <main class="app">
 <div class="intro">
 <div><p class="eyebrow">Leçon interactive · 01</p><h1>Décrire un objet de la classe</h1><p>Un objet. Une couleur. Une phrase. Et tous les liens pour les comprendre.</p></div>
 <div class="sample"><span>PROTOTYPE PÉDAGOGIQUE</span>Activité de découverte, non reliée à un programme scolaire officiel.</div>
 </div>
+<p class="translation-help">🌐 Survole un mot français pour voir son sens en arabe. Sur mobile, touche le mot. Tu peux cacher les traductions pour t'entraîner.</p>
 <div class="workspace">
 <aside class="sidebar" id="sidebar">
 <div><div class="nucleus"><span>Notre noyau</span><strong>Je voudrais un stylo bleu.</strong><small>Une demande simple dans la classe</small></div></div>
@@ -85,6 +100,7 @@ a{text-decoration:none}.top{background:var(--navy);color:white;min-height:68px;d
 </div>
 <div class="footerline"><span>FRANCOCLASS · Méthode des liens · Démonstration autonome</span><span>Sans collecte de données personnelles · Hors programme officiel</span></div>
 </main>
+<div id="translationTip" class="translation-tip" role="tooltip" hidden><span id="translationAr" class="ar" lang="ar"></span><span id="translationFr" class="fr" lang="fr"></span></div>
 <script>
 (function(){
 "use strict";
@@ -110,8 +126,123 @@ var nodes=[
 ];
 var i=0,answers={object:null,color:null,why:null,article:"",adjective:"",builder:false,mission:null};
 var completed=new Set([0]);
-var mapOpen=false;
+var mapOpen=false,translationsOn=true;
 var icons={stylo:"🖊️",trousse:"🧰",cahier:"📓",gomme:"🧽"};
+
+/* Educational micro-glossary: contextual Arabic meanings, not a general MT service.
+   The French exercise and its answers are never replaced by Arabic text. */
+var glossary={
+"je":"أنا","j":"أنا","tu":"أنتَ / أنتِ","il":"هو","elle":"هي","nous":"نحن","vous":"أنتم / حضرتك","ils":"هم","le":"الـ (مذكر)","la":"الـ (مؤنث)","les":"الـ (جمع)","l":"الـ","un":"أداة نكرة للمذكر","une":"أداة نكرة للمؤنث","des":"بعض / أدوات جمع",
+"voudrais":"أودّ / أريد بأدب","veux":"أريد","veut":"يريد","vouloir":"يريد","demande":"طلب","demander":"يطلب","demandé":"طلب","demandée":"مطلوبة","cherches":"تبحث عن","trouves":"تجد","cherche":"يبحث / ابحث",
+"stylo":"قلم جاف","stylos":"أقلام جافة","trousse":"مقلمة","cahier":"كراسة","gomme":"ممحاة","objet":"شيء / غرض","objets":"أدوات / أشياء","classe":"فصل دراسي","table":"طاولة","écrire":"يكتب","écris":"أكتب","écriture":"الكتابة",
+"bleu":"أزرق (مذكر)","bleue":"زرقاء (مؤنث)","rouge":"أحمر","vert":"أخضر (مذكر)","verte":"خضراء (مؤنث)","couleur":"لون","couleurs":"ألوان","petit":"صغير","petite":"صغيرة","plus":"أكثر","même":"نفس",
+"féminin":"مؤنث","féminine":"مؤنثة","masculin":"مذكر","genre":"النوع النحوي","accord":"المطابقة النحوية","l’accord":"المطابقة النحوية","adjectif":"صفة","adjectifs":"صفات","nom":"اسم","noms":"أسماء","phrase":"جملة","phrases":"جمل","mots":"كلمات","mot":"كلمة","grammatical":"نحوي","grammaticale":"نحوية","règle":"قاعدة",
+"pourquoi":"لماذا","parce":"لأن","que":"أن / الذي / ماذا بحسب السياق","qu":"ماذا / الذي","comment":"كيف","quel":"أيّ / ما","quelle":"أيّ / ما (مؤنث)","quels":"أيّ","quelles":"أيّ","où":"أين","dans":"في / داخل","avec":"مع / بواسطة","sans":"بدون","à":"إلى / عند","de":"من / عن","du":"من الـ","en":"في / بـ","sur":"على","et":"و","ou":"أو","mais":"لكن","pour":"من أجل / لـ","ce":"هذا","cette":"هذه","cet":"هذا","ces":"هؤلاء",
+"est":"هو / يكون","sont":"هم / تكون","être":"يكون","reste":"يبقى","change":"يتغيّر","changent":"تتغيّر","devient":"يصبح / يتحول إلى","doit":"يجب","doivent":"يجب عليهم","sert":"يُستخدم","indique":"يدلّ على","indiquent":"تدلّ على","s’accorde":"يطابق","relie":"يربط","reliée":"مرتبطة","relié":"مرتبط","reliés":"مترابطون / مرتبطة",
+"comprends":"أفهم","comprendre":"يفهم","comprend":"يفهم","compréhension":"الفهم","compréhens":"أفهم","reconnais":"أتعرّف على","reconnaître":"يتعرف على","repère":"أحدد / أتعرف على","nommer":"يسمّي","nomme":"أسمّي","reconnaît":"يتعرّف",
+"parler":"يتحدث","parle":"أتحدث","écouter":"يستمع","écoute":"استمع","entends":"أسمع","lire":"يقرأ","lis":"أقرأ","regarde":"انظر","regardes":"تنظر","observe":"لاحظ","observes":"تلاحظ","observé":"لاحَظ",
+"choisir":"يختار","choisis":"اختر / أختار","choix":"اختيار","choisir…":"اختيار…","choisis…":"اختر…","clique":"اضغط","cliques":"تضغط","cliquez":"اضغطوا","réponds":"أجب","réponse":"إجابة","réponses":"إجابات","bonne":"صحيحة / جيدة","bon":"صحيح / جيد","correcte":"صحيحة","correct":"صحيح","incorrect":"غير صحيح",
+"notre":"خاصّ بنا","nos":"خاصّة بنا","mon":"خاص بي","ma":"خاصتي","mes":"أشيائي / لي","ton":"خاص بك","ta":"خاصتك","tes":"خاصة بك","son":"خاص به / بها","sa":"خاصته / خاصتها","leur":"خاص بهم",
+"situation":"موقف","situations":"مواقف","histoire":"قصة","départ":"البداية","découvre":"اكتشف","découvrons":"لنكتشف","découvert":"اكتشفت","découverte":"اكتشاف","découvrir":"يكتشف","nécessaires":"الضرورية","nécessaire":"ضروري",
+"maintenant":"الآن","ensuite":"بعد ذلك","avant":"قبل","après":"بعد","aujourd’hui":"اليوم","aujourd'hui":"اليوم","demain":"غدًا","encore":"مرة أخرى","déjà":"بالفعل","alors":"إذًا","puis":"ثم",
+"veux":"أريد","tu":"أنت","ton":"الخاص بك","amie":"صديقة","ami":"صديق","elle":"هي","une":"أداة نكرة للمؤنث","quelque":"بعض","chose":"شيء",
+"aide":"يساعد","aident":"يساعدون","utile":"مفيد","poliment":"بأدب","précisément":"بدقة","précis":"دقيق","précise":"دقيقة","simple":"بسيط","nouvelle":"جديدة","nouveau":"جديد","autre":"آخر / أخرى","autres":"أخرى","réel":"حقيقي","réelle":"حقيقية",
+"fais":"أفعل / أصنع","faire":"يفعل / يصنع","peux":"أستطيع / يمكنك","peut":"يستطيع","pouvez":"تستطيعون","utiliser":"يستخدم","utilise":"أستخدم","utilisé":"استخدم","utilisée":"مستخدمة","construis":"أُكوّن / أركّب","construire":"يُكوّن","complète":"أكمل","compléter":"يُكمل","assemble":"أركّب","assemblé":"مركّب",
+"commence":"يبدأ","commencer":"يبدأ","commençons":"لنبدأ","étape":"مرحلة / خطوة","étapes":"مراحل / خطوات","niveau":"مستوى","lien":"علاقة / رابط","liens":"علاقات / روابط","idée":"فكرة","idées":"أفكار","apprentissage":"التعلّم","apprentissages":"ما تعلّمته","appris":"تعلّمت","apprends":"أتعلم","apprendre":"يتعلم",
+"grammaire":"قواعد اللغة","grammatical":"نحوي","accorde":"يطابق","maîtrise":"إتقان","transfère":"أنقل ما تعلمته لموقف آخر","transférer":"ينقل / يطبّق","transfert":"تطبيق المعرفة في موقف آخر","mission":"مهمة","bilan":"ملخص ما تعلمته","résultat":"نتيجة","résultats":"نتائج","recommencer":"ابدأ من جديد",
+"quel":"أيّ","est":"يكون / هو","c’est":"إنه / إنها","c'est":"إنه / إنها","ce":"هذا","n’est":"ليس","n'est":"ليس","pas":"لا / ليس","oui":"نعم","non":"لا","exact":"صحيح تمامًا","bravo":"أحسنت","très":"جدًا","bien":"جيد","attention":"انتبه","essaie":"حاول","essaye":"حاول",
+"phrase":"جملة","écris":"أكتب","écrit":"مكتوب","écrite":"مكتوبة","donne":"يعطي","information":"معلومة","taille":"الحجم","change":"يتغير","changement":"تغيّر","observe":"لاحظ","exemple":"مثال","exemples":"أمثلة",
+"première":"الأولى","premier":"الأول","dernière":"الأخيرة","dernier":"الأخير","suivant":"التالي","suivante":"التالية","précédent":"السابق","précédente":"السابقة","voir":"شاهد","fermer":"إغلاق","ouvrir":"فتح","montrer":"إظهار","cacher":"إخفاء","traduction":"ترجمة","français":"اللغة الفرنسية","française":"فرنسية","arabe":"العربية","écouter":"استمع",
+"notre":"خاصّ بنا","noyau":"النواة","liens":"العلاقات","autour":"حول","autour":"حول","personne":"شخص","quelqu’un":"شخص ما","quelqu'un":"شخص ما","deux":"اثنان","même":"نفس","différent":"مختلف","différente":"مختلفة","possible":"ممكن","seulement":"فقط","tous":"كل","toutes":"كل","autre":"آخر"
+};
+var phraseTranslations={
+"je voudrais un stylo bleu.":"أودّ قلمًا أزرق.",
+"je voudrais une trousse bleue.":"أودّ مقلمة زرقاء.",
+"je voudrais une gomme verte.":"أودّ ممحاة خضراء.",
+"un stylo bleu":"قلم جاف أزرق",
+"une trousse bleue":"مقلمة زرقاء",
+"une gomme verte":"ممحاة خضراء",
+"pourquoi bleu devient bleue ?":"لماذا تتحول «bleu» إلى «bleue»؟",
+"quel objet est un stylo ?":"أيّ أداة هي القلم الجاف؟",
+"quelle est la couleur du stylo ?":"ما لون القلم؟",
+"quelle lettre manque ?":"ما الحرف الناقص؟",
+"construis ta demande":"كوّن طلبك",
+"une nouvelle mission !":"مهمة جديدة!",
+"bravo, tu as relié les idées !":"أحسنت! لقد ربطت الأفكار ببعضها.",
+"tu cherches un stylo bleu. comment peux-tu le demander poliment ?":"تبحث عن قلم أزرق. كيف تطلبه بأدب؟",
+"je voudrais…":"أودّ...",
+"tu veux maintenant une trousse bleue. complète la phrase pour demander correctement cet objet.":"تريد الآن مقلمة زرقاء. أكمل الجملة لطلبها بشكل صحيح.",
+"ton amie voudrait une gomme verte.":"صديقتك تودّ ممحاة خضراء.",
+"le stylo est bleu.":"القلم أزرق.",
+"la couleur reste la même. mais le nom change. regarde les deux groupes de mots.":"اللون نفسه، لكن جنس الاسم يختلف. قارن بين مجموعتي الكلمات.",
+"parce que « trousse » est féminin.":"لأن كلمة «trousse» مؤنثة.",
+"parce que le stylo est plus petit.":"لأن القلم أصغر (إجابة غير صحيحة).",
+"je voudrais un gomme vert.":"صياغة غير صحيحة؛ كلمة gomme مؤنثة.",
+"je voudrais une gomme vert.":"صياغة غير صحيحة؛ الصفة تحتاج المطابقة مع الاسم المؤنث."
+};
+function normFr(s){return String(s||"").trim().replace(/\s+/g," ").toLocaleLowerCase("fr-FR");}
+function decorateWords(root){
+ if(!root||!root.ownerDocument||!root.querySelectorAll)return;
+ /* Full-sentence meanings supplement word-by-word meanings. */
+ root.querySelectorAll("h1,h2,h3,p,strong,.preview-sentence,.answer-btn").forEach(function(el){
+  if(el.closest("#translationTip,.gloss"))return;
+  var key=normFr(el.textContent),meaning=phraseTranslations[key];
+  if(meaning){el.dataset.arPhrase=meaning;el.dataset.frPhrase=el.textContent.trim();}
+ });
+ var doc=root.ownerDocument,walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+  acceptNode:function(node){
+   var p=node.parentElement;
+   if(!p||!node.nodeValue||!p.closest||p.closest(".gloss,script,style,noscript,svg,option,textarea,#translationTip"))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }
+ });
+ var texts=[],node;
+ while((node=walker.nextNode()))texts.push(node);
+ texts.forEach(function(n){
+  var text=n.nodeValue||"",re=/[\p{L}]+(?:[’'][\p{L}]+)*/gu,m,from=0,changed=false,frag=doc.createDocumentFragment();
+  while((m=re.exec(text))!==null){
+   var word=m[0],meaning=glossary[normFr(word)];
+   if(!meaning)continue;
+   changed=true;
+   frag.appendChild(doc.createTextNode(text.slice(from,m.index)));
+   var span=doc.createElement("span");
+   span.className="gloss";span.dataset.arGloss=meaning;span.dataset.frGloss=word;
+   span.lang="fr";
+   if(!n.parentElement.closest("button,a,label,[role=button]"))span.tabIndex=0;
+   span.textContent=word;frag.appendChild(span);
+   from=m.index+word.length;
+  }
+  if(changed){frag.appendChild(doc.createTextNode(text.slice(from)));n.replaceWith(frag);}
+ });
+}
+function refreshGlossary(){
+ hideTranslation();
+ [document.querySelector(".intro"),$("sidebar"),$("stageContent"),document.querySelector(".lesson-head"),document.querySelector(".navigation"),document.querySelector(".translation-help")].forEach(decorateWords);
+}
+function translationAnchor(el){
+ return el&&el.closest?el.closest("[data-ar-gloss],[data-ar-phrase]"):null;
+}
+function showTranslation(el){
+ if(!translationsOn||!el)return;
+ var ar=el.dataset.arGloss||el.dataset.arPhrase;
+ var fr=el.dataset.frGloss||el.dataset.frPhrase;
+ if(!ar)return;
+ $("translationAr").textContent=ar;
+ $("translationFr").textContent=fr||"";
+ var tip=$("translationTip");tip.hidden=false;
+ var rect=el.getBoundingClientRect(),w=tip.offsetWidth||210,h=tip.offsetHeight||72;
+ var x=Math.max(10,Math.min(window.innerWidth-w-10,rect.left+(rect.width-w)/2));
+ var y=rect.top-h-12>=8?rect.top-h-12:rect.bottom+12;
+ y=Math.min(Math.max(8,y),window.innerHeight-h-8);
+ tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTranslation(){var tip=$("translationTip");if(tip)tip.hidden=true;}
+function targetTranslation(event){
+ var el=translationAnchor(event.target);
+ if(el)showTranslation(el);
+ else hideTranslation();
+}
+
 function esc(x){return String(x).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
 function ready(index){
  if(index===0||index===6)return true;
@@ -232,6 +363,7 @@ function note(id){
  var selected=nodes.find(function(x){return x.id===id;});
  if(!selected)return;
  $("linkNote").innerHTML="<strong>"+esc(selected.label)+"</strong>"+esc(selected.detail);
+ decorateWords($("linkNote"));
 }
 function bind(){
  var box=$("stageContent");
@@ -265,7 +397,7 @@ function render(){
  $("next").disabled=!ready(i)&&i!==6;
  $("next").textContent=i===6?"Recommencer ↻":i===5?"Voir mon bilan →":"Suivant →";
  $("guideText").textContent=i===6?"La prochaine étape : réutiliser ces liens":"Étape "+(i+1)+" sur "+steps.length;
- nodeRender();bind();
+ nodeRender();bind();refreshGlossary();
 }
 $("back").onclick=function(){if(i>0){i--;render();}};
 $("next").onclick=function(){
@@ -289,6 +421,27 @@ window.addEventListener("resize",function(){
  if(window.innerWidth>680)$("sidebar").style.display="";
  else $("sidebar").style.display=mapOpen?"flex":"none";
 });
+$("translationToggle").onclick=function(){
+ translationsOn=!translationsOn;
+ document.body.classList.toggle("hide-gloss",!translationsOn);
+ this.setAttribute("aria-pressed",String(translationsOn));
+ this.textContent=translationsOn?"Traduction : ON":"Traduction : OFF";
+ hideTranslation();
+};
+document.addEventListener("pointerover",function(e){if(translationsOn)targetTranslation(e);});
+document.addEventListener("pointerout",function(e){
+ var hit=translationAnchor(e.target);
+ if(hit&&(!e.relatedTarget||!hit.contains(e.relatedTarget)))hideTranslation();
+});
+document.addEventListener("focusin",function(e){if(translationsOn)targetTranslation(e);});
+document.addEventListener("focusout",hideTranslation);
+document.addEventListener("pointerdown",function(e){
+ if(e.pointerType==="touch"&&translationsOn)targetTranslation(e);
+});
+document.addEventListener("click",function(e){
+ if(!translationAnchor(e.target)&&!e.target.closest("#translationToggle"))hideTranslation();
+});
+window.addEventListener("scroll",hideTranslation,{passive:true});
 render();
 })();
 </script>
