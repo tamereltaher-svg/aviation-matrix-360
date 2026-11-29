@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08263b">
+<meta name="description" content="FRANCOCLASS — leçon pilote interactive : relier les objets, les couleurs et les phrases en français.">
+<meta name="robots" content="noindex,nofollow">
+<title>Leçon 01 — Décrire un objet | FRANCOCLASS</title>
+<style>
+:root{--navy:#09283f;--navy2:#163c55;--gold:#c7a56e;--goldSoft:#f7eddb;--ink:#142f43;--muted:#60788b;--border:#dce6ed;--paper:#fff;--wash:#f4f7f9;--blue:#246eab;--good:#267d61;--bad:#aa5150;font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--wash);min-width:320px}
+button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.44}
+a{text-decoration:none}.top{background:var(--navy);color:white;min-height:68px;display:flex;align-items:center;padding:12px max(20px,calc((100vw - 1160px)/2));gap:20px;justify-content:space-between}
+.brand{color:#fff;display:inline-flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;font-size:17px;white-space:nowrap}.brand-mark{background:var(--gold);color:var(--navy);display:grid;place-items:center;width:33px;height:33px;border-radius:11px;font-size:17px;letter-spacing:0}
+.top-side{display:flex;align-items:center;gap:15px}.powered{font-size:10px;letter-spacing:.16em;opacity:.7;white-space:nowrap}.top-btn{background:transparent;color:#f7eddb;border:1px solid #8ca5b455;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:750}
+.app{max-width:1200px;margin:auto;padding:24px 22px 32px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin:2px 0 20px}.eyebrow{color:#977343;text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:850;margin:0 0 8px}.intro h1{font-size:clamp(25px,3.4vw,37px);line-height:1.16;margin:0 0 7px;letter-spacing:-.035em}.intro p:last-child{color:var(--muted);margin:0;font-size:14px;line-height:1.5}.sample{font-size:11px;max-width:270px;text-align:right;color:#6c8190;line-height:1.5}.sample span{background:#ebeff2;border-radius:20px;padding:6px 10px;display:inline-block;margin-bottom:6px;font-weight:700;color:#536d7d}
+.workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch}.sidebar{background:#eaf0f4;border:1px solid var(--border);border-radius:19px;padding:19px 15px;display:flex;flex-direction:column;gap:18px}
+.side-eyebrow{text-transform:uppercase;letter-spacing:.12em;color:#637a89;font-size:10px;font-weight:900;margin:0 0 11px}.nucleus{background:var(--navy);color:#fff;padding:17px;border-radius:15px;box-shadow:0 10px 22px #183d5015;text-align:center}
+.nucleus>span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ddc49a;font-weight:800;margin-bottom:9px}
+.nucleus strong{font-size:16px;line-height:1.4;display:block}.nucleus small{display:block;color:#c8d7e0;margin-top:8px;font-size:12px;line-height:1.5}
+.arms{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arm{border:1px solid #cfdae3;background:#fff;color:#567084;text-align:left;padding:10px 9px;border-radius:10px;font-weight:750;font-size:11px;display:flex;align-items:center;gap:6px;min-width:0;transition:.2s}
+.arm-dot{height:8px;width:8px;border-radius:50%;background:#c7d5dd;flex:0 0 8px}.arm.active{background:var(--goldSoft);border-color:#ddc69f;color:#76562f}.arm.active .arm-dot{background:var(--gold)}
+.connection-note{font-size:12px;line-height:1.65;color:#5d7384;background:#fff;border:1px solid var(--border);border-radius:11px;padding:13px}
+.connection-note strong{color:var(--navy);display:block;margin-bottom:4px}
+.learning{min-width:0;background:var(--paper);border-radius:19px;border:1px solid var(--border);box-shadow:0 14px 35px #214f6b0c;display:flex;flex-direction:column;overflow:hidden;min-height:575px}
+.lesson-head{padding:20px 26px 0}.step-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#71889a;font-weight:800}.step-line strong{color:#926d3f}.track{height:5px;border-radius:20px;background:#edf2f5;overflow:hidden;margin:12px 0 19px}.track-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#a98b5c,#d8c296);transition:width .24s}
+.learning-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.meta-pill{border-radius:30px;background:#f0f5f8;padding:7px 11px;color:#4b697e;font-size:11px;font-weight:700}.meta-pill.gold{background:#faf3e9;color:#8a663a}
+.stage-content{padding:8px 26px 20px;flex:1;min-height:280px}.stage-content h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.025em;line-height:1.25;margin:0 0 9px}.subtitle{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 19px;max-width:730px}
+.scene{background:linear-gradient(133deg,#e5f1fa,#f8fbfe 74%);border:1px solid #d9e9f1;border-radius:16px;padding:20px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:22px}
+.scene-art{min-height:195px;position:relative;display:flex;justify-content:center;align-items:center}.desk{width:100%;max-width:320px;height:174px;position:relative;border-radius:20px;background:linear-gradient(140deg,#f4debb,#dab98a);box-shadow:inset 0 -9px 0 #c29b69,0 12px 26px #96785520;transform:rotate(-2deg)}
+.pen{position:absolute;left:30%;top:7%;height:145px;width:23px;background:linear-gradient(90deg,#174ca4,#3782df,#184c99);border-radius:11px 11px 5px 5px;transform:rotate(31deg);box-shadow:4px 7px 10px #16436b3e}.pen:before{content:"";position:absolute;left:4px;top:-12px;width:15px;height:18px;border-radius:5px;background:#afc8e5}.pen:after{content:"";position:absolute;bottom:-17px;left:4px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:18px solid #c0c5cb}
+.notebook{position:absolute;width:104px;height:130px;right:12%;top:16px;background:#fbfcfd;border:6px solid #e4eef6;transform:rotate(13deg);border-radius:7px;box-shadow:4px 10px 15px #805f3d30}.notebook:after{content:"";position:absolute;top:38px;left:10px;right:10px;height:1px;background:#cee0ed;box-shadow:0 22px #cee0ed,0 44px #cee0ed}
+.scene-dialogue{background:#fff;border:1px solid #d6e8f4;border-radius:17px;box-shadow:0 10px 25px #215a7b0c;padding:22px;line-height:1.6}.scene-dialogue .mini{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:900;color:#9d7c4c}.scene-dialogue strong{font-size:clamp(21px,2.9vw,30px);line-height:1.42;display:block;margin-top:8px;color:#123854}.scene-dialogue strong em{color:#206cb0;font-style:normal}
+.primary,.secondary{border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:13px;display:inline-flex;gap:8px;align-items:center;justify-content:center}.primary{background:var(--navy);color:#fff}.primary:hover:not(:disabled){background:#1b4a68}.secondary{color:var(--navy);border:1px solid #c8d9e5;background:#f6fafe}.secondary:hover:not(:disabled){border-color:#88adc6}
+.listen{margin-top:12px}.explain{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}.explain >div{border:1px solid #e3eaef;border-radius:11px;padding:12px 13px;font-size:12px;line-height:1.5;color:#687e8e}.explain b{display:block;color:#2b556e;margin-bottom:4px}
+.question-label{display:block;text-transform:uppercase;letter-spacing:.13em;color:#91744c;font-size:11px;font-weight:900;margin-bottom:10px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.choice{padding:16px;border:1.5px solid #dce7ef;border-radius:14px;background:#f9fbfd;text-align:center;min-width:0;transition:.15s;color:#1f4057}.choice:hover{border-color:#a6c4d7}.choice.selected{background:#e7f4ef;border-color:#63a98f}.choice.wrong{background:#fff0ee;border-color:#d58f83}.choice .obj{font-size:46px;display:block;margin-bottom:10px;line-height:1}.choice strong{font-size:14px}.choice .swatch{height:72px;border-radius:10px;margin-bottom:12px;border:1px solid #071b2c1a}.feedback{margin:14px 0 0;padding:12px 14px;border-radius:11px;background:#e9f5ee;color:#226c51;font-weight:700;font-size:13px;line-height:1.5}.feedback.bad{background:#fff3f1;color:#a24f43}.feedback:empty{display:none}
+.inset{border-radius:16px;border:1px solid #e2ebf1;background:#f6f9fc;padding:20px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare .wordcard{border:1px solid #dce6eb;background:white;border-radius:13px;padding:17px}.wordcard .word-emoji{font-size:30px;margin-bottom:12px}.wordcard strong{font-size:18px;display:block;color:#213f53}.color-emph{color:#2170b6}.color-emph.feminine{color:#b4734d}.wordcard small{display:block;margin-top:8px;color:#788c97;line-height:1.5}
+.tip{border-left:3px solid var(--gold);padding:11px 15px;background:#fdf8f0;color:#684d2d;border-radius:0 10px 10px 0;font-size:13px;line-height:1.55;margin:15px 0}
+.links-flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.link-chip{border:1px solid #d7e2ea;background:#fff;border-radius:9px;padding:10px 13px;font-weight:800;font-size:13px}.link-arrow{font-weight:900;color:#9aaeBC}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}.builder label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#667e90}.builder select{min-width:0;width:100%;padding:12px;background:white;border:1px solid #c9d9e4;border-radius:10px;color:#223f56}
+.preview-sentence{font-size:clamp(17px,2.5vw,24px);padding:19px 22px;background:#eaf3f9;border-radius:13px;font-weight:800;color:#214f72;line-height:1.5;margin:16px 0}.mission{background:linear-gradient(135deg,#fff8ed,#f6f9fd);border:1px solid #e9dbbf;border-radius:15px;padding:17px 20px;margin:14px 0}.mission strong{font-size:18px}.mission p{font-size:14px;color:#617889;line-height:1.5}
+.answers{display:grid;gap:9px}.answer-btn{width:100%;border:1px solid #d6e5ec;background:#fff;border-radius:10px;padding:13px 15px;text-align:left;font-weight:750;color:#284b61}.answer-btn.selected{background:#ebf6ed;border-color:#77af8f}.answer-btn.wrong{background:#fff0ed;border-color:#d5958a}
+.finish-art{font-size:60px;text-align:center;padding:4px}.finish-title{text-align:center}.finish-title h2{margin-bottom:8px}.finish-title p{color:var(--muted);line-height:1.6}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.summary-box{background:#f6f9fb;border:1px solid #e1e8ed;padding:15px;border-radius:13px;font-size:13px}.summary-box b{display:block;color:#23475d;margin-bottom:7px}
+.navigation{border-top:1px solid #edf0f3;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#fff}.navigation .counter{color:#70869a;font-size:12px;font-weight:750;text-align:center}.nav-buttons{display:flex;gap:10px;align-items:center}.next{min-width:120px}
+.footerline{margin:14px 2px 0;font-size:11px;color:#7d909d;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){.workspace{grid-template-columns:205px 1fr}.app{padding:20px 14px 28px}.sidebar{padding:14px 10px}.scene{grid-template-columns:1fr}.scene-art{min-height:130px}.desk{height:126px;max-width:275px}.pen{height:108px}.notebook{width:75px;height:95px}}
+@media(max-width:680px){.top{padding:12px 14px}.powered{display:none}.app{padding:15px 12px 23px}.intro{margin-bottom:14px}.intro h1{font-size:25px}.intro .sample{display:none}.workspace{display:block}.sidebar{display:none}.learning{min-height:0}.lesson-head{padding:17px 17px 0}.stage-content{padding:7px 17px 18px;min-height:330px}.navigation{padding:14px 17px}.scene{padding:13px}.choice-grid{gap:7px}.choice{padding:13px 5px}.choice strong{font-size:12px}.choice .obj{font-size:34px}.builder,.compare{gap:8px}.wordcard strong{font-size:16px}.footerline{flex-direction:column;align-items:flex-start}.top-btn{font-size:11px}}
+@media(max-width:360px){.choice-grid{grid-template-columns:1fr 1fr}.intro h1{font-size:22px}.navigation .counter{display:none}.next{min-width:103px}.scene-dialogue strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(min-width:681px){.top-btn{display:none}}</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="./" aria-label="FRANCOCLASS — accueil"><span class="brand-mark">F</span> FRANCOCLASS</a>
+<div class="top-side"><span class="powered">POWERED BY MADAR</span><button id="toggleMap" class="top-btn" type="button" aria-expanded="false">Voir les liens</button></div>
+</header>
+<main class="app">
+<div class="intro">
+<div><p class="eyebrow">Leçon interactive · 01</p><h1>Décrire un objet de la classe</h1><p>Un objet. Une couleur. Une phrase. Et tous les liens pour les comprendre.</p></div>
+<div class="sample"><span>PROTOTYPE PÉDAGOGIQUE</span>Activité de découverte, non reliée à un programme scolaire officiel.</div>
+</div>
+<div class="workspace">
+<aside class="sidebar" id="sidebar">
+<div><div class="nucleus"><span>Notre noyau</span><strong>Je voudrais un stylo bleu.</strong><small>Une demande simple dans la classe</small></div></div>
+<div><p class="side-eyebrow">Les liens autour de la phrase</p><div id="arms" class="arms"></div></div>
+<div id="linkNote" class="connection-note"><strong>Choisis un lien</strong>Chaque élément aide à comprendre ou à utiliser notre phrase.</div>
+</aside>
+<section class="learning" aria-label="Parcours de la leçon">
+<div class="lesson-head">
+<div class="step-line"><span id="stepName">La situation</span><strong id="stepCount">01 / 07</strong></div>
+<div class="track"><div id="trackFill" class="track-fill"></div></div>
+<div class="learning-meta"><span class="meta-pill" id="where">Où suis-je ?</span><span class="meta-pill gold" id="why">Pourquoi ?</span></div>
+</div>
+<div class="stage-content" id="stageContent" aria-live="polite"></div>
+<div class="navigation">
+<button id="back" class="secondary" type="button">← Précédent</button>
+<span class="counter" id="guideText">Une étape à la fois</span>
+<div class="nav-buttons"><button id="next" class="primary next" type="button">Suivant →</button></div>
+</div>
+</section>
+</div>
+<div class="footerline"><span>FRANCOCLASS · Méthode des liens · Démonstration autonome</span><span>Sans collecte de données personnelles · Hors programme officiel</span></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var steps=[
+{label:"La situation",where:"Dans la classe",why:"Je veux demander quelque chose.",nodes:["comprendre","parler"]},
+{label:"Les objets",where:"Je reconnais les objets.",why:"Je dois nommer ce que je veux.",nodes:["objets","lire"]},
+{label:"Les couleurs",where:"Je repère une couleur.",why:"Je décris précisément mon objet.",nodes:["couleurs","comprendre"]},
+{label:"Le lien grammatical",where:"Je remarque un changement.",why:"La phrase doit s'accorder.",nodes:["genre","accord"]},
+{label:"Je construis",where:"J'assemble ma demande.",why:"Je passe des mots à la phrase.",nodes:["ecrire","accord","parler"]},
+{label:"Une autre situation",where:"J'utilise ce que j'ai appris.",why:"Je vérifie si je peux transférer.",nodes:["comprendre","ecrire","accord"]},
+{label:"Mon bilan",where:"Je relie les apprentissages.",why:"Je sais expliquer le chemin.",nodes:["comprendre","objets","couleurs","genre","accord","lire","ecrire","parler"]}
+];
+var nodes=[
+{id:"comprendre",label:"Comprendre",detail:"J'écoute et je comprends la situation : qu'est-ce que la personne veut ?"},
+{id:"objets",label:"Les objets",detail:"Je reconnais et je nomme les objets : stylo, trousse, cahier, gomme."},
+{id:"couleurs",label:"Les couleurs",detail:"Je reconnais une couleur et je la relie à un objet."},
+{id:"genre",label:"Le genre",detail:"Je remarque : un stylo, mais une trousse. Le nom est masculin ou féminin."},
+{id:"accord",label:"L'accord",detail:"Avec un nom féminin, certains adjectifs changent : bleu devient bleue."},
+{id:"lire",label:"Lire",detail:"Je retrouve les mots dans la phrase."},
+{id:"ecrire",label:"Écrire",detail:"Je choisis les bons mots pour construire une demande correcte."},
+{id:"parler",label:"Parler",detail:"Je peux exprimer une demande simple à quelqu'un dans la classe."}
+];
+var i=0,answers={object:null,color:null,why:null,article:"",adjective:"",builder:false,mission:null};
+var completed=new Set([0]);
+var mapOpen=false;
+var icons={stylo:"🖊️",trousse:"🧰",cahier:"📓",gomme:"🧽"};
+function esc(x){return String(x).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function ready(index){
+ if(index===0||index===6)return true;
+ if(index===1)return answers.object==="stylo";
+ if(index===2)return answers.color==="bleu";
+ if(index===3)return answers.why==="accord";
+ if(index===4)return answers.builder;
+ if(index===5)return answers.mission==="correct";
+ return false;
+}
+function feedback(isGood,text){return '<div class="feedback'+(isGood?'':' bad')+'" role="status">'+esc(text)+'</div>';}
+function useSpeech(text){
+ var hint=$("speechHint");
+ if(!("speechSynthesis" in window)){if(hint)hint.textContent="La lecture audio n'est pas disponible sur cet appareil.";return;}
+ try{
+  window.speechSynthesis.cancel();
+  var utter=new SpeechSynthesisUtterance(text);
+  utter.lang="fr-FR";utter.rate=.83;utter.pitch=1;
+  var voices=window.speechSynthesis.getVoices()||[];
+  var french=voices.find(function(v){return String(v.lang).toLowerCase().startsWith("fr");});
+  if(french)utter.voice=french;
+  window.speechSynthesis.speak(utter);
+  if(hint)hint.textContent="Écoute la phrase, puis essaie de la dire.";
+ }catch(e){if(hint)hint.textContent="La lecture audio n'est pas disponible ici.";}
+}
+function scene(){
+ return '<h2>Dans la classe…</h2><p class="subtitle">Tu cherches un stylo bleu. Comment peux-tu le demander poliment ?</p>'+
+ '<div class="scene"><div class="scene-art" aria-label="Un stylo bleu et un cahier sur une table"><div class="desk"><div class="notebook"></div><div class="pen"></div></div></div>'+
+ '<div class="scene-dialogue"><div class="mini">Notre phrase de départ</div><strong>Je voudrais <em>un stylo bleu</em>.</strong>'+
+ '<button id="listen" class="secondary listen" type="button">🔊 Écouter la phrase</button><p id="speechHint" class="subtitle" style="margin:9px 0 0;font-size:12px">Observe. Puis clique sur « Suivant ».</p></div></div>'+
+ '<div class="explain"><div><b>Où commence notre histoire ?</b>Dans une classe, avec un objet à demander.</div><div><b>Et ensuite ?</b>Découvrons les mots nécessaires.</div></div>';
+}
+function objectsStep(){
+ var opts=[["stylo","🖊️","un stylo"],["trousse","🧰","une trousse"],["cahier","📓","un cahier"]];
+ var html='<h2>Quel objet est un stylo ?</h2><p class="subtitle">Regarde les objets. Choisis celui que tu voudrais demander.</p><span class="question-label">À toi de jouer</span><div class="choice-grid">';
+ opts.forEach(function(o){
+  var selected=answers.object===o[0],wrong=selected&&o[0]!=="stylo";
+  html+='<button class="choice'+(selected?(wrong?' wrong':' selected'):'')+'" data-object="'+o[0]+'" type="button" aria-pressed="'+selected+'"><span class="obj" aria-hidden="true">'+o[1]+'</span><strong>'+o[2]+'</strong></button>';
+ });
+ html+='</div>';
+ if(answers.object)html+=feedback(answers.object==="stylo",answers.object==="stylo"?"Bravo ! « Stylo » est le nom de notre objet.":"Regarde de nouveau : un stylo sert à écrire.");
+ html+='<div class="tip">Lien découvert : je relie un objet réel à son nom français. Ce mot m’aide ensuite à construire ma demande.</div>';
+ return html;
+}
+function colorsStep(){
+ var palette=[["bleu","#3477ce"],["rouge","#db645f"],["vert","#3b9777"]];
+ var html='<h2>Quelle est la couleur du stylo ?</h2><p class="subtitle">Observe la couleur du stylo dans notre phrase : « un stylo bleu ».</p><span class="question-label">Choisis la bonne couleur</span><div class="choice-grid">';
+ palette.forEach(function(o){
+  var selected=answers.color===o[0];html+='<button class="choice'+(selected?(o[0]==="bleu"?' selected':' wrong'):'')+'" data-color="'+o[0]+'" type="button" aria-pressed="'+selected+'"><span class="swatch" style="background:'+o[1]+'"></span><strong>'+o[0]+'</strong></button>';
+ });
+ html+='</div>';
+ if(answers.color)html+=feedback(answers.color==="bleu",answers.color==="bleu"?"Oui ! Le stylo est bleu.":"Ce n’est pas cette couleur. Cherche le bleu.");
+ html+='<div class="tip">Lien découvert : « stylo » désigne l’objet ; « bleu » nous donne une information sur cet objet.</div>';
+ return html;
+}
+function grammarStep(){
+ var a=answers.why;
+ return '<h2>Pourquoi bleu devient bleue ?</h2><p class="subtitle">La couleur reste la même. Mais le nom change. Regarde les deux groupes de mots.</p>'+
+ '<div class="compare"><div class="wordcard"><div class="word-emoji">🖊️</div><strong>un stylo <span class="color-emph">bleu</span></strong><small>« stylo » est masculin.</small></div>'+
+ '<div class="wordcard"><div class="word-emoji">🧰</div><strong>une trousse <span class="color-emph feminine">bleue</span></strong><small>« trousse » est féminin.</small></div></div>'+
+ '<div class="tip"><b>Notre lien :</b> un / une indiquent le genre du nom. Ici, l’adjectif « bleu » s’accorde avec le nom : bleu / bleue.</div>'+
+ '<span class="question-label">Pourquoi écrit-on « une trousse bleue » ?</span>'+
+ '<div class="answers">'+
+ '<button type="button" class="answer-btn'+(a==="accord"?' selected':'')+'" data-why="accord">Parce que « trousse » est féminin.</button>'+
+ '<button type="button" class="answer-btn'+(a==="random"?' wrong':'')+'" data-why="random">Parce que le stylo est plus petit.</button></div>'+
+ (a?feedback(a==="accord",a==="accord"?"Exact ! Le mot « bleue » s’accorde avec « trousse ».":"Ce n’est pas la taille qui change le mot. Observe « un » et « une »."):"");
+}
+function buildStep(){
+ return '<h2>Construis ta demande</h2><p class="subtitle">Tu veux maintenant une trousse bleue. Complète la phrase pour demander correctement cet objet.</p>'+
+ '<div class="inset"><div class="question-label">Je voudrais…</div>'+
+ '<div class="builder"><label>Le petit mot<select id="articleSelect"><option value="">Choisir…</option><option value="un"'+(answers.article==="un"?' selected':'')+'>un</option><option value="une"'+(answers.article==="une"?' selected':'')+'>une</option></select></label>'+
+ '<label>La couleur<select id="adjSelect"><option value="">Choisir…</option><option value="bleu"'+(answers.adjective==="bleu"?' selected':'')+'>bleu</option><option value="bleue"'+(answers.adjective==="bleue"?' selected':'')+'>bleue</option></select></label></div>'+
+ '<div class="preview-sentence" aria-live="polite">Je voudrais '+(answers.article?esc(answers.article):"___")+' trousse '+(answers.adjective?esc(answers.adjective):"___")+'.</div>'+
+ '<button type="button" class="primary" id="checkPhrase">Vérifier ma phrase</button>'+
+ (answers.builder?feedback(true,"Très bien ! Tu as relié le nom féminin « trousse » et la couleur « bleue »."):"")+'</div>'+
+ '<div class="tip">Tu viens de relier les objets, le genre, la couleur et l’écriture dans une seule phrase utile.</div>';
+}
+function missionStep(){
+ var selected=answers.mission;
+ var options=[
+ ["correct","Je voudrais une gomme verte."],
+ ["wrong1","Je voudrais un gomme vert."],
+ ["wrong2","Je voudrais une gomme vert."],
+ ["wrong3","Je voudrais un stylo vert."]
+ ];
+ var html='<h2>Une nouvelle mission !</h2>'+
+ '<div class="mission"><span class="question-label">Situation nouvelle</span><strong>Ton amie voudrait une gomme verte.</strong>'+
+ '<p>Tu connais déjà les couleurs et l’accord. Quelle phrase peux-tu utiliser pour demander cet objet ?</p></div>'+
+ '<div class="answers">';
+ options.forEach(function(o){var yes=selected===o[0];html+='<button type="button" data-mission="'+o[0]+'" aria-pressed="'+yes+'" class="answer-btn'+(yes?(o[0]==="correct"?' selected':' wrong'):'')+'">'+o[1]+'</button>';});
+ html+='</div>';
+ if(selected)html+=feedback(selected==="correct",selected==="correct"?"Bravo ! Tu as utilisé la règle dans une nouvelle situation.":"Regarde « gomme » : c’est un nom féminin. Et « vert » doit aussi s’accorder.");
+ html+='<div class="tip">La réussite ne consiste pas seulement à répéter « un stylo bleu » : tu peux construire une autre phrase grâce aux mêmes liens.</div>';
+ return html;
+}
+function finishStep(){
+ return '<div class="finish-art" aria-hidden="true">✦</div><div class="finish-title"><h2>Bravo, tu as relié les idées !</h2>'+
+ '<p>Tu es parti d’une situation simple et tu sais maintenant expliquer comment demander et décrire un objet.</p></div>'+
+ '<div class="summary-grid"><div class="summary-box"><b>Je comprends</b>Une demande dans la classe.</div>'+
+ '<div class="summary-box"><b>Je reconnais</b>Un objet et une couleur.</div>'+
+ '<div class="summary-box"><b>Je relie</b>Le genre et l’accord.</div>'+
+ '<div class="summary-box"><b>Je transfère</b>Je fais une nouvelle phrase.</div></div>'+
+ '<div class="tip">Aujourd’hui, tu as découvert le chemin. Plus tard, d’autres objets, adjectifs et situations pourront rejoindre les mêmes liens.</div>'+
+ '<div style="text-align:center;margin-top:16px"><button class="secondary" id="sayFinal" type="button">🔊 Réécouter notre phrase</button></div>';
+}
+function nodeRender(){
+ var box=$("arms");box.replaceChildren();
+ nodes.forEach(function(node){
+  var btn=document.createElement("button");
+  btn.className="arm"+(steps[i].nodes.indexOf(node.id)>=0?" active":"");btn.type="button";
+  btn.innerHTML='<span class="arm-dot" aria-hidden="true"></span>'+esc(node.label);
+  btn.onclick=function(){note(node.id);};
+  box.appendChild(btn);
+ });
+}
+function note(id){
+ var selected=nodes.find(function(x){return x.id===id;});
+ if(!selected)return;
+ $("linkNote").innerHTML="<strong>"+esc(selected.label)+"</strong>"+esc(selected.detail);
+}
+function bind(){
+ var box=$("stageContent");
+ box.querySelectorAll("[data-object]").forEach(function(b){b.onclick=function(){answers.object=b.dataset.object;if(ready(1))completed.add(1);render();};});
+ box.querySelectorAll("[data-color]").forEach(function(b){b.onclick=function(){answers.color=b.dataset.color;if(ready(2))completed.add(2);render();};});
+ box.querySelectorAll("[data-why]").forEach(function(b){b.onclick=function(){answers.why=b.dataset.why;if(ready(3))completed.add(3);render();};});
+ box.querySelectorAll("[data-mission]").forEach(function(b){b.onclick=function(){answers.mission=b.dataset.mission;if(ready(5))completed.add(5);render();};});
+ if($("listen"))$("listen").onclick=function(){useSpeech("Je voudrais un stylo bleu.");};
+ if($("sayFinal"))$("sayFinal").onclick=function(){useSpeech("Je voudrais une trousse bleue.");};
+ if($("articleSelect"))$("articleSelect").onchange=function(){answers.article=this.value;answers.builder=false;render();};
+ if($("adjSelect"))$("adjSelect").onchange=function(){answers.adjective=this.value;answers.builder=false;render();};
+ if($("checkPhrase"))$("checkPhrase").onclick=function(){
+  answers.builder=answers.article==="une"&&answers.adjective==="bleue";
+  if(answers.builder)completed.add(4);
+  render();
+  if(!answers.builder){
+   var field=document.createElement("div");field.className="feedback bad";
+   field.textContent="Regarde l’exemple : une trousse bleue. Essaie encore.";
+   var elt=$("checkPhrase");if(elt)elt.insertAdjacentElement("afterend",field);
+  }
+ };
+}
+function render(){
+ var step=steps[i];
+ $("stepName").textContent=step.label;$("stepCount").textContent=String(i+1).padStart(2,"0")+" / 07";
+ $("trackFill").style.width=((i+1)/steps.length*100)+"%";
+ $("where").textContent="Où ? "+step.where;$("why").textContent="Pourquoi ? "+step.why;
+ var content=[scene,objectsStep,colorsStep,grammarStep,buildStep,missionStep,finishStep][i]();
+ $("stageContent").innerHTML=content;
+ $("back").disabled=i===0;
+ $("next").disabled=!ready(i)&&i!==6;
+ $("next").textContent=i===6?"Recommencer ↻":i===5?"Voir mon bilan →":"Suivant →";
+ $("guideText").textContent=i===6?"La prochaine étape : réutiliser ces liens":"Étape "+(i+1)+" sur "+steps.length;
+ nodeRender();bind();
+}
+$("back").onclick=function(){if(i>0){i--;render();}};
+$("next").onclick=function(){
+ if(i===6){i=0;answers={object:null,color:null,why:null,article:"",adjective:"",builder:false,mission:null};completed=new Set([0]);render();return;}
+ if(!ready(i))return;
+ completed.add(i);i++;render();
+};
+$("toggleMap").onclick=function(){
+ mapOpen=!mapOpen;
+ var sidebar=$("sidebar");
+ if(window.matchMedia("(max-width:680px)").matches){
+  sidebar.style.display=mapOpen?"flex":"none";
+  if(mapOpen)sidebar.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }else{
+  sidebar.style.display=mapOpen?"none":"flex";
+ }
+ $("toggleMap").textContent=mapOpen?"Fermer les liens":"Voir les liens";
+ $("toggleMap").setAttribute("aria-expanded",String(mapOpen));
+};
+window.addEventListener("resize",function(){
+ if(window.innerWidth>680)$("sidebar").style.display="";
+ else $("sidebar").style.display=mapOpen?"flex":"none";
+});
+render();
+})();
+</script>
+</body>
+</html>
